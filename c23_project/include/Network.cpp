@@ -11,11 +11,11 @@
 /// Bilder die ausgegeben werden und geprüft werden um was für ein Ziffern in dem Bild es sich handelt.
 
 Network::Network(int layer_anzahl, int anzahl_input_layer, int anzahl_hiddens, int anzahl_output_layer):
-        m_layer_anzahl(layer_anzahl), m_anzahl_input_layer(anzahl_input_layer),
+        m_layer_anzahl(layer_anzahl), m_anzahl_for_input_layer(anzahl_input_layer),
         m_anzahl_hiddens(anzahl_hiddens), m_anzahl_output_layer(anzahl_output_layer) {
     // Fehler Behandlung
     try {
-        if (m_layer_anzahl < 3 || m_anzahl_input_layer < 1 || m_anzahl_hiddens < 1 || m_anzahl_output_layer < 1) {
+        if (m_layer_anzahl < 2 || m_anzahl_for_input_layer < 1 || m_anzahl_hiddens < 0 || m_anzahl_output_layer < 1) {
             throw runtime_error(
                     "Invaild Network Construction");  // Das Error wird geworfen falls die Bedienung erfüllt ist
         }
@@ -29,12 +29,17 @@ Network::Network(int layer_anzahl, int anzahl_input_layer, int anzahl_hiddens, i
     layer_liste.resize(m_layer_anzahl); // Size der layer list Vektor setzen
     /// Jetzt definieren wir den Layers mit den Input Anzahl und diese hat den Gewicht 0.
     /// Wir nutzen new um die layer dynamisch zu speichern und wenn das App automatisch aufgerufen und dadurch diese Layers gelöscht
-    layer_liste[0] = new Layer(m_anzahl_input_layer, 0);
+    layer_liste[0] = new Layer(m_anzahl_for_input_layer, 0);
     /// jetzt wird der Input layer mit dem hidden layer definiert.
-    layer_liste[1] = new Layer(m_anzahl_hiddens, m_anzahl_input_layer);
-    for (int i = 1; i < (m_layer_anzahl - 2); i++) {
+    //layer_liste[1] = new Layer(m_anzahl_hiddens, m_anzahl_for_input_layer);
+    for (int i = 0; i < (m_layer_anzahl - 2); i++) {
+        if (i == 0) {
+            layer_liste[1] = new Layer(m_anzahl_hiddens, m_anzahl_for_input_layer);
+        }
         /// Jetzt werden die hiddens definiert in den Mittleren Feld des Verctors layers list
-        layer_liste[i + 1] = new Layer(m_anzahl_hiddens, m_anzahl_hiddens);
+        if (i != 0) {
+            layer_liste[i + 1] = new Layer(m_anzahl_hiddens, m_anzahl_hiddens);
+        }
     }
     /// Der letzte Element in den list beinhaltet die Output Layers und somit ist das Nezt aufgebaut
     layer_liste[m_layer_anzahl - 1] = new Layer(m_anzahl_output_layer, m_anzahl_hiddens);
@@ -91,7 +96,7 @@ void Network::think() {
 void Network::richtige_antwort_finden(int richtige_antwort) {
     m_kosten = 0.0f;
     int max = 0;
-    /// wir prüfen nur bis wie viel output layer wir haben
+    /// wir prüfen nur bis wie viel output layer wir haben // i = 1
     for(int i = 0; i < m_anzahl_output_layer; i++) {
         /// Wir suchen in den lezten Layer der die Ergebnisse des neuronalen Netz hat, falls aktivierung[max] < aktivierung[i] dann erhöhe max um 1
         if (layer_liste[m_layer_anzahl - 1]->m_a[max] <
@@ -208,13 +213,13 @@ Network &Network::operator=(const Network &other) {
         return *this;
     }
     m_layer_anzahl = other.m_layer_anzahl;
-    m_anzahl_input_layer = other.m_anzahl_input_layer;
+    m_anzahl_for_input_layer = other.m_anzahl_for_input_layer;
     m_anzahl_hiddens = other.m_anzahl_hiddens;
     m_anzahl_output_layer = other.m_anzahl_output_layer;
     m_richtige_antwort.resize(m_anzahl_output_layer);
     layer_liste.resize(m_layer_anzahl);
-    layer_liste[0] = new Layer(m_anzahl_input_layer, 0);
-    layer_liste[1] = new Layer(m_anzahl_hiddens, m_anzahl_input_layer);
+    layer_liste[0] = new Layer(m_anzahl_for_input_layer, 0);
+    layer_liste[1] = new Layer(m_anzahl_hiddens, m_anzahl_for_input_layer);
     for (int i = 1; i < (m_layer_anzahl - 2); i++) {
         /// Jetzt werden die hiddens definiert in den Mittleren Feld des Verctors layers list
         layer_liste[i + 1] = new Layer(m_anzahl_hiddens, m_anzahl_hiddens);
