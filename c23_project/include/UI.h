@@ -19,12 +19,12 @@ public:
 
 
     }
-    void fileReading(Reader& images, Reader &labels, Reader & testImages, Reader &testLabels);
+    void fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &testLabels);
     int onePositiveIntFromStdin(int kleineals, int groessee_als);
-    void definition_network_deminision(Network &mynetwork);
-    void input_trining_data(int& miniBatchSize, int& numTests, float& learningRate);
-    void triningsPhase(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels);
-    void netzwerk_ausgabe_uberpruefen(Reader testImages, Reader testLabels, Network &myNetwork);
+    Network *defNetworkDeminsion(int x);
+    void inputTriningData(int& miniBatchSize, int& numTests, float& learningRate);
+    void trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels);
+    void netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork);
 
 };
 template<class T> T fromString(const std::string& s) //steht für die Umwandlung von ein string zu double oder int ...

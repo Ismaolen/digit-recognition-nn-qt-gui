@@ -40,6 +40,7 @@ public:
         fileMapV.resize(fileSize);
         /// filesize ist die int Wert der die Size der übergeben Datei beinhaltet
         /// Die forloop geht solange durch bis die letzte Ziffer in den Datei gelesen wird
+//#pragma omp simd
         for (int i = 0; i < fileSize; i++)
         {
             /// read(wo_elemente_gespeichert_werden, anzahl der zu liesende Elemente)
