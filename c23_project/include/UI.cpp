@@ -77,8 +77,10 @@ Network* UI::defNetworkDeminsion(int x) {
     arg2 = onePositiveIntFromStdin(1, 999);
     std::cout << endl;
     switch (x){
-        case 1: return new simd(arg1, 784, arg2, 10);
-        case 2: return new sisd(arg1, 784, arg2, 10);
+        case 1: return new sisd(arg1, 784, arg2, 10);
+        case 2: return new simd(arg1, 784, arg2, 10);
+        case 3: return new parallel(arg1, 784, arg2, 10);
+        default: return new parallelandsimd(arg1, 784, arg2, 10);
     }
 
 }
@@ -95,60 +97,59 @@ void UI::inputTriningData(int& miniBatchSize, int& numTests, float& learningRate
 
 void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels) {
     float myBatchCost(0.3f);
-    std::vector<float> timeAlgortm;
     float batchAccuracy;
 
-    int imageIndex;
-float learnTime = 0.0f;
-int zahler = 0;
-    //Start Training
-//#pragma omp simd
-    float batchtime = 0.0f;
+    int imageIndex = 0;
+    float thinkTime = 0.0f;
+    float learnTime = 0.0f;
+
     for (int b = 0; b < numTests; b++) {
         myBatchCost = 0.0f;
         batchAccuracy = 0.0f;
 
-
+        imageIndex++;
+        int imageIndexBatch = 0;
+        imageIndexBatch = imageIndex;
 //#pragma omp simd
         for (int m = 0; m < miniBatchSize; m++) {
             /// Dadurch stzen wir den imageindex auf die nächste Bild in der For Loop
-            imageIndex = b * miniBatchSize + m;
+            imageIndexBatch++;
             /// Wir speichern Ein Bild in den ersten Element in den Layers index und vorallem in den vector a von den Layer Layer_list[0]. Bei jedes Schleifen Durchlauf der obige Schlife wird ein neues Bild in den Index a gespeichert. jedes Bild besteht aus 784 Ziffern wobei die Höhe und Breite 28 ist und damit 28 * 28 = 784 pixel
             /// Es ist wichtig zu wissen, dass die Zahlen in den aus 0 und eine zahl zwischen 0 und 1 steht. die Ziffern werden durch Zahlen die nicht 0 sind dar gestellt
 //#pragma omp simd
             for (int i = 0; i < 784; i++) {
-                myNetwork.setInputValue(images.getPixel(imageIndex * 784 + i), i);
+                myNetwork.setInputValue(images.getPixel(imageIndexBatch * 784 + i), i);
 
             }
-            auto start = std::chrono::system_clock::now();
+            auto startThink = std::chrono::system_clock::now();
             myNetwork.think();
-            auto end = std::chrono::system_clock::now();
-            std::chrono::duration<float> elapsed_seconds = end-start;
-            std::time_t end_time = std::chrono::system_clock::to_time_t(end);
-            batchtime += elapsed_seconds.count();
-            zahler++;
-            myNetwork.findRightAnswerAndCost(labels.getLabel(imageIndex));
+            auto endThink = std::chrono::system_clock::now();
+            std::chrono::duration<float> thinkElapsed_seconds = endThink - startThink;
+            thinkTime += thinkElapsed_seconds.count();
+
+            myNetwork.findRightAnswerAndCost(labels.getLabel(imageIndexBatch));
+
+            auto startLearn = std::chrono::system_clock::now();
             myNetwork.learn(learningRate, miniBatchSize);
+            auto endLearn = std::chrono::system_clock::now();
+            std::chrono::duration<float> learnElapsed_seconds = endLearn - startLearn;
+            learnTime += learnElapsed_seconds.count();
+
             myBatchCost += myNetwork.get_Cost() / miniBatchSize;
             batchAccuracy += ((float)myNetwork.ist_richtig() / (float)miniBatchSize);
         }
-        if(zahler == 25000) {
-            timeAlgortm.push_back(batchtime);
-            zahler = 0;
-        }
         myNetwork.applyLearned();
-        std::cout << "Batch : " << b + 1 << " / " << numTests << " Accuracy : " << batchAccuracy * 100 <<  "% Cost : " << myBatchCost << endl;
+     //  std::cout << "Batch : " << b + 1 << " / " << numTests << " Accuracy : " << batchAccuracy * 100 <<  "% Cost : " << myBatchCost << endl;
     }
 
-
-    ofstream file;
-    file.open("/home/ismail/desktop/semester3/microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/think_time_sisd.txt");
-    for (size_t i = 0; i < timeAlgortm.size(); i++) {
-        file << timeAlgortm[i] << endl;
+    string fileName = "/home/ismail/desktop/semester3/microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/parallel_time.txt";
+    fstream  file;
+    file.open(fileName, std::ios_base::app | std::ios_base::in);
+    if (file.is_open()) {
+        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << endl;
     }
     file.close();
     std::cout << endl << "Done Training!" << endl << endl;
-    cout << learnTime << endl;
 
 }
 
@@ -160,6 +161,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
     sleep_until(system_clock::now() + seconds(2));
     int correct(0);
 //#pragma omp parallel for
+    //for (int m = 0; m < 10000; m++)
     for (int m = 0; m < 10000; m++)
     {
         for (int i = 0; i < 784; i++)
@@ -182,7 +184,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
         correct += myNetwork.ist_richtig();
         std::cout << endl << "Machines Answer : " << myNetwork.getAntwort() << endl;
         std::cout << endl << "Accumulated Accuracy : " << 100 * ((float)(correct) / (float)(m + 1)) << "% " << endl;
-        sleep_until(system_clock::now() + seconds(2));
+        sleep_until(system_clock::now() + seconds(1));
     }
 }
 

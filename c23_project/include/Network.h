@@ -22,8 +22,8 @@ public:
     virtual void think()=0;
     float sigmod(float x);
     float dSigmoddX(float x);
-    void findRightAnswerAndCost(int richtige_antwort);
-    void learn(float learnRate, int batchSize);
+    void findRightAnswerAndCost(int correctAnswera);
+    virtual void learn(float learnRate, int batchSize)=0;
     void applyLearned();
     float get_Cost()
     {
@@ -35,31 +35,48 @@ public:
     int getAntwort(){
         return answer;
     }
-
+    int getHiddenCount(){
+        return hiddensCount;
+    }
     Network& operator=(const Network &other);
 
 private:
     int inLyrCount{};
-    int outLyrCount{};
-    int hiddensCount{};
-    vector<float> correctAnswer;
     float cost{};
-    bool isCorrect{};
+    int isCorrect{};
     int answer{};
 protected:
     int lyrCount{};
     vector<Layer*> lyrList;
+    int outLyrCount{};
+    int hiddensCount{};
+    vector<float> correctAnswer;
 };
 class simd: public Network{
 public:
      void think() override;
     simd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount);
+    void learn(float learnRate, int batchSize) override;
 };
 
 class sisd: public Network{
 public:
     void think() override;
     sisd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount);
+    void learn(float learnRate, int batchSize) override;
+};
+
+class parallel: public Network{
+public:
+    void think() override;
+    parallel(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount);
+    void learn(float learnRate, int batchSize) override;
+};
+class parallelandsimd: public Network{
+public:
+    void think() override;
+    parallelandsimd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount);
+    void learn(float learnRate, int batchSize) override;
 };
 #ifndef C23_PROJECT_NETWORK_H
 #define C23_PROJECT_NETWORK_H

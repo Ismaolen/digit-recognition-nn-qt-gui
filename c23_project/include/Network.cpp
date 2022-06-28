@@ -103,7 +103,7 @@ void Network::think() {
     }
 }
 */
-void Network::findRightAnswerAndCost(int richtige_antwort) {
+void Network::findRightAnswerAndCost(int correctAnswera) {
     cost = 0.0f;
     int max = 0;
     /// wir prüfen nur bis wie viel output layer wir haben // i = 1
@@ -115,7 +115,7 @@ void Network::findRightAnswerAndCost(int richtige_antwort) {
             max = i;
         }
         /// falls i = richtige Antwort dann m_richtig = 1 diese 1 steht für die bestätigung dass die Antwort richtig ist
-        if (i == richtige_antwort) {
+        if (i == correctAnswera) {
             correctAnswer[i] = 1.0f;
         }
             /// falls i != richtige Antwort dann m_richtig = 0 diese 0 steht für die bestätigung dass die Antwort falsch ist
@@ -142,6 +142,7 @@ void Network::findRightAnswerAndCost(int richtige_antwort) {
         answer = max;
     }
 }
+/*
 void Network::learn(float learnRate, int batchSize) {
     //Calculate Output Layer b2
     /// https://www.youtube.com/watch?v=fNa2wjVUHq4
@@ -167,7 +168,7 @@ void Network::learn(float learnRate, int batchSize) {
     /// Ausführliche Erklärung https://page.mi.fu-berlin.de/rojas/neural/chapter/K7.pdf
 //#pragma omp parallel for
 //#pragma omp for simd
-#pragma omp for simd
+//#pragma omp for simd
     for(int i = 0; i < outLyrCount; i++) {
         // wir multiplizieren W mit X nicht weil wir diese schon bei inferenz gemacht haben und diese ist in den Vector Z gespeichert also Z[i] = W * X[i]
         ///                                         //dCdA=(gewünschte Ausgabe - tatsichliche Antwort) * sigmod(W * Xi) * (1 - sigmod(W * Xi)) = (y - correctAnswer)* sigmod(W * Xi)*(1-sigmod(W Xi))
@@ -187,7 +188,7 @@ void Network::learn(float learnRate, int batchSize) {
 
 
     //Calculate Hidden Layers
-#pragma omp parallel for
+//#pragma omp parallel for
     for (int i = (lyrCount - 2); i > 0; i--) {
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
 //#pragma omp simd
@@ -212,12 +213,13 @@ void Network::learn(float learnRate, int batchSize) {
     }
 
 }
+ */
 float Network::sigmod(float x) {
-    return (1 /(1 + exp(-x)))* (1 /(1 + exp(-x)));
+    return (1 /(1 + exp(-x)));
 }
 float Network::dSigmoddX(float x) {
    // return 1 - ((1/ (1 + exp(-x)));
-    return (1 - ((1/ (1 + exp(-x))) * (1/ (1 + exp(-x))) * (1/ (1 + exp(-x)))));
+    return (1 - ((1/ (1 + exp(-x))) ));
 }
 
 void Network::applyLearned()
@@ -269,15 +271,129 @@ simd::simd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Net
                                                                                      outLyrCount) {
 
 }
+sisd::sisd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Network(lyrCount, inLyrCount, hiddenCount,
+                                                                                     outLyrCount) {
+
+}
+parallel::parallel(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Network(lyrCount, inLyrCount, hiddenCount,
+                                                                                     outLyrCount) {
+
+}
+parallelandsimd::parallelandsimd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Network(lyrCount, inLyrCount, hiddenCount,
+                                                                                     outLyrCount) {
+
+}
+
+void sisd::learn(float learnRate, int batchSize) {
+
+    for(int i = 0; i < outLyrCount; i++) {
+        float x = lyrList[lyrCount - 1]->z[i];
+        lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
+        for (int k = 0; k < hiddensCount; k++) {
+            lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
+        }
+        lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
+    }
+    for (int i = (lyrCount - 2); i > 0; i--) {
+        for (int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->dEdA[j] = 0.0f;
+            for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
+
+                float  x = lyrList[i]->z[j];
+                lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
+            }
+            for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
+
+                lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
+            }
+            lyrList[i]->dEdB[j] += -(learnRate / (float)batchSize) * lyrList[i - 1]->dEdA[j];
+        }
+    }
+}
+
 void simd::think() {
-    float z;
+
     for(int i = 1; i < lyrCount; i++){
         Layer const *vorherige_schicht = lyrList[i - 1];
+
         for(int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
-#pragma omp for simd
+#pragma omg for simd
             for (int k = 0; k < lyrList[i]->WCount; k++) {
                 lyrList[i]->z[j] += vorherige_schicht->a[k] * lyrList[i]->W[j][k];
+            }
+            lyrList[i]->z[j] += lyrList[i]->bias[j];
+            lyrList[i]->a[j] = sigmod(lyrList[i]->z[j]);
+        }
+    }
+}
+void simd::learn(float learnRate, int batchSize) {
+
+    for(int i = 0; i < outLyrCount; i++) {
+        float x = lyrList[lyrCount - 1]->z[i];
+        lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
+#pragma omg for simd
+        for (int k = 0; k < hiddensCount; k++) {
+            lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
+        }
+        lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
+    }
+    for (int i = (lyrCount - 2); i > 0; i--) {
+        for (int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->dEdA[j] = 0.0f;
+#pragma omg for simd
+            for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
+
+                float  x = lyrList[i]->z[j];
+                lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
+            }
+#pragma omg for simd
+            for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
+                lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
+            }
+            lyrList[i]->dEdB[j] += -(learnRate / (float)batchSize) * lyrList[i - 1]->dEdA[j];
+        }
+    }
+}
+
+
+void parallelandsimd::learn(float learnRate, int batchSize) {
+#pragma omp parallel for
+    for(int i = 0; i < outLyrCount; i++) {
+        float x = lyrList[lyrCount - 1]->z[i];
+        lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
+        for (int k = 0; k < hiddensCount; k++) {
+            lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
+        }
+        lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
+    }
+    for (int i = (lyrCount - 2); i > 0; i--) {
+        for (int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->dEdA[j] = 0.0f;
+            for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
+
+                float  x = lyrList[i]->z[j];
+                lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
+            }
+            for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
+                lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
+            }
+            lyrList[i]->dEdB[j] += -(learnRate / (float)batchSize) * lyrList[i - 1]->dEdA[j];
+        }
+    }
+}
+
+
+
+
+
+void sisd::think() {
+    for(int i = 1; i < lyrCount; i++){
+        Layer const *previous_layer = lyrList[i - 1];
+        for(int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
+            for (int k = 0; k < lyrList[i]->WCount; k++) {
+                lyrList[i]->z[j] += previous_layer->a[k] * lyrList[i]->W[j][k];
             }
             lyrList[i]->z[j] += lyrList[i]->bias[j];
             lyrList[i]->a[j] = sigmod(lyrList[i]->z[j]);
@@ -287,15 +403,61 @@ void simd::think() {
 
 
 
-sisd::sisd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Network(lyrCount, inLyrCount, hiddenCount,
-                                                                                     outLyrCount) {
 
+void parallel::learn(float learnRate, int batchSize) {
+
+#pragma omp parallel for
+        for (int i = 0; i < outLyrCount; i++) {
+            float x = lyrList[lyrCount - 1]->z[i];
+            lyrList[lyrCount - 1]->dEdA[i] =
+                    (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
+                for (int k = 0; k < hiddensCount; k++) {
+                    lyrList[lyrCount - 1]->dEdW[i][k] +=
+                            -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] *
+                            lyrList[lyrCount - 2]->a[k];
+                }
+                lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i];
+
+        }
+
+    for (int i = (lyrCount - 2); i > 0; i--) {
+        for (int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->dEdA[j] = 0.0f;
+            for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
+
+                float  x = lyrList[i]->z[j];
+                lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
+                 }
+
+                for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
+                    lyrList[i]->dEdW[j][k] +=
+                            -(learnRate / (float) batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
+                }
+                lyrList[i]->dEdB[j] += -(learnRate / (float) batchSize) * lyrList[i - 1]->dEdA[j];
+
+            }
+    }
 }
 
-void sisd::think() {
-    float z;
+void parallel::think() {
+
     for(int i = 1; i < lyrCount; i++){
         Layer const *vorherige_schicht = lyrList[i - 1];
+        for(int j = 0; j < lyrList[i]->neuronCount; j++) {
+            lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
+            for (int k = 0; k < lyrList[i]->WCount; k++) {
+                lyrList[i]->z[j] += vorherige_schicht->a[k] * lyrList[i]->W[j][k];
+            }
+            lyrList[i]->z[j] += lyrList[i]->bias[j];
+            lyrList[i]->a[j] = sigmod(lyrList[i]->z[j]);
+        }
+    }
+}
+void parallelandsimd::think() {
+
+    for(int i = 1; i < lyrCount; i++){
+        Layer const *vorherige_schicht = lyrList[i - 1];
+
         for(int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
             for (int k = 0; k < lyrList[i]->WCount; k++) {
