@@ -23,9 +23,9 @@ public:
     int onePositiveIntFromStdin(int kleineals, int groessee_als);
     Network *defNetworkDeminsion(int x);
     void inputTriningData(int& miniBatchSize, int& numTests, float& learningRate);
-    void trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels);
-    void netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork);
-
+    void trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels, int whichfile, int timeOrtest);
+    //void wichConstruktor(int wichone);
+    void netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork, int whichfile, int timeOrTest);
 };
 template<class T> T fromString(const std::string& s) //steht für die Umwandlung von ein string zu double oder int ...
 {

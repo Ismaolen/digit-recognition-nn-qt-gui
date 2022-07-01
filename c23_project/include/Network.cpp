@@ -362,19 +362,23 @@ void parallelandsimd::learn(float learnRate, int batchSize) {
     for(int i = 0; i < outLyrCount; i++) {
         float x = lyrList[lyrCount - 1]->z[i];
         lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
+#pragma omg for simd
         for (int k = 0; k < hiddensCount; k++) {
             lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
         }
         lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
     }
     for (int i = (lyrCount - 2); i > 0; i--) {
+#pragma omp parallel for
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->dEdA[j] = 0.0f;
+#pragma omg for simd
             for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
 
                 float  x = lyrList[i]->z[j];
                 lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
             }
+#pragma omg for simd
             for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
                 lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
             }
@@ -421,8 +425,10 @@ void parallel::learn(float learnRate, int batchSize) {
         }
 
     for (int i = (lyrCount - 2); i > 0; i--) {
+#pragma omp parallel for
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->dEdA[j] = 0.0f;
+
             for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
 
                 float  x = lyrList[i]->z[j];

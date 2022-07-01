@@ -13,19 +13,16 @@ void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &t
     /// Jedes Bild besteht aus 784 Pixel wobei die Breite und Höhe 28 Pixel beinhaltet. 28 * 28 = 784
     /// Das label Datei beinhaltet die richtigen Antworten und diese dient den Vergleich der Ergebnise des
     /// neuronalen netzes und die richtigen Ergebnissen
-    Reader file1("/home/ismail/desktop/semester3/microprozesstechnik/projekt/train-images.idx3-ubyte"),
-            file2("/home/ismail/desktop/semester3/microprozesstechnik/projekt/train-labels.idx1-ubyte"),
-            file3("/home/ismail/desktop/semester3/microprozesstechnik/projekt/t10k-images.idx3-ubyte"),
-            file4("/home/ismail/desktop/semester3/microprozesstechnik/projekt/t10k-labels.idx1-ubyte");
+    Reader file1("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/train-images.idx3-ubyte"),
+            file2("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/train-labels.idx1-ubyte"),
+            file3("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/t10k-images.idx3-ubyte"),
+            file4("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/t10k-labels.idx1-ubyte");
     images = file1;
     labels = file2;
     testImages = file3;
     testLabels = file4;
 
 }
-
-
-
 
 int UI::onePositiveIntFromStdin( int kleineals, int groessee_als){
     int input;
@@ -95,7 +92,7 @@ void UI::inputTriningData(int& miniBatchSize, int& numTests, float& learningRate
     std::cout << endl;
 }
 
-void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels) {
+void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels, int whichfile, int timeOrtest) {
     float myBatchCost(0.3f);
     float batchAccuracy;
 
@@ -110,16 +107,13 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
         imageIndex++;
         int imageIndexBatch = 0;
         imageIndexBatch = imageIndex;
-//#pragma omp simd
         for (int m = 0; m < miniBatchSize; m++) {
             /// Dadurch stzen wir den imageindex auf die nächste Bild in der For Loop
             imageIndexBatch++;
             /// Wir speichern Ein Bild in den ersten Element in den Layers index und vorallem in den vector a von den Layer Layer_list[0]. Bei jedes Schleifen Durchlauf der obige Schlife wird ein neues Bild in den Index a gespeichert. jedes Bild besteht aus 784 Ziffern wobei die Höhe und Breite 28 ist und damit 28 * 28 = 784 pixel
             /// Es ist wichtig zu wissen, dass die Zahlen in den aus 0 und eine zahl zwischen 0 und 1 steht. die Ziffern werden durch Zahlen die nicht 0 sind dar gestellt
-//#pragma omp simd
             for (int i = 0; i < 784; i++) {
                 myNetwork.setInputValue(images.getPixel(imageIndexBatch * 784 + i), i);
-
             }
             auto startThink = std::chrono::system_clock::now();
             myNetwork.think();
@@ -139,52 +133,97 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
             batchAccuracy += ((float)myNetwork.ist_richtig() / (float)miniBatchSize);
         }
         myNetwork.applyLearned();
-     //  std::cout << "Batch : " << b + 1 << " / " << numTests << " Accuracy : " << batchAccuracy * 100 <<  "% Cost : " << myBatchCost << endl;
+      if(timeOrtest == 2){ // alone if we test to save time
+          std::cout << "Batch : " << b + 1 << " / " << numTests << " Accuracy : " << batchAccuracy * 100 <<  "% Cost : " << myBatchCost << endl;
+          std::cout << endl << "Done Training!" << endl << endl;
+      }
     }
-
-    string fileName = "/home/ismail/desktop/semester3/microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/parallel_time.txt";
+    string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
+    string filePfad = "/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+    switch(whichfile){
+        case 1: filePfad += whichfilename[0]; break;
+        case 2: filePfad += whichfilename[1]; break;
+        case 3: filePfad += whichfilename[2]; break;
+        default: filePfad += whichfilename[3]; break;
+    }
     fstream  file;
-    file.open(fileName, std::ios_base::app | std::ios_base::in);
+    file.open(filePfad, std::ios_base::app | std::ios_base::in);
     if (file.is_open()) {
         file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << endl;
     }
     file.close();
-    std::cout << endl << "Done Training!" << endl << endl;
+
 
 }
 
 
-void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork) {
+void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork, int whichfile, int timeOrTest) {
     using namespace std::this_thread;
     using namespace std::chrono;
     int f = 0;
-    sleep_until(system_clock::now() + seconds(2));
+    if(timeOrTest == 2) {
+        sleep_until(system_clock::now() + seconds(2));
+    }
+
+    float  sumResultProzent = 0.0f;
+
     int correct(0);
 //#pragma omp parallel for
     //for (int m = 0; m < 10000; m++)
     for (int m = 0; m < 10000; m++)
     {
-        for (int i = 0; i < 784; i++)
-        {
+        for (int i = 0; i < 784; i++) {
             myNetwork.setInputValue(testImages.getPixel(m * 784 + i), i);
-            f++;
-            if (testImages.getPixel(m * 784 + i) == 0){
-                cout << ". ";
-            }
-            else if(testImages.getPixel(m * 784 + i) != 0){
-                cout << "X ";
-            }
-            if(f == 28){
-                cout << endl;
-                f = 0;
+            if (timeOrTest == 2) {
+                f++;
+                if (testImages.getPixel(m * 784 + i) == 0) {
+                    cout << ". ";
+                } else if (testImages.getPixel(m * 784 + i) != 0) {
+                    cout << "X ";
+                }
+                if (f == 28) {
+                    cout << endl;
+                    f = 0;
+                }
             }
         }
         myNetwork.think();
         myNetwork.findRightAnswerAndCost(testLabels.getLabel(m));
         correct += myNetwork.ist_richtig();
-        std::cout << endl << "Machines Answer : " << myNetwork.getAntwort() << endl;
-        std::cout << endl << "Accumulated Accuracy : " << 100 * ((float)(correct) / (float)(m + 1)) << "% " << endl;
-        sleep_until(system_clock::now() + seconds(1));
+        if(timeOrTest == 1) {
+            sumResultProzent = (100 * ((float) (correct) / (float) (m + 1)));
+        }
+        if(timeOrTest == 2) {
+            std::cout << endl << "Machines Answer : " << myNetwork.getAntwort() << endl;
+            std::cout << endl << "Accumulated Accuracy : " << 100 * ((float) (correct) / (float) (m + 1)) << "% " << endl;
+            sleep_until(system_clock::now() + seconds(1));
+        }
+    }
+
+
+    if(timeOrTest == 1) {
+        string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
+        string filePfad = "/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+        switch (whichfile) {
+            case 1:
+                filePfad += whichfilename[0];
+                break;
+            case 2:
+                filePfad += whichfilename[1];
+                break;
+            case 3:
+                filePfad += whichfilename[2];
+                break;
+            default:
+                filePfad += whichfilename[3];
+                break;
+        }
+        fstream file;
+        file.open(filePfad, std::ios_base::app | std::ios_base::in);
+        if (file.is_open()) {
+            file << "sumOfResult= " << (sumResultProzent) <<"%" << endl;
+        }
+        file.close();
     }
 }
 

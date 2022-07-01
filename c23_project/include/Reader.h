@@ -28,6 +28,10 @@ public:
         /// Mit anderen Worten: Es wird genau das geschrieben, was Sie dem Stream übergeben.
         /// ios::in ermöglicht Eingaben (Leseoperationen) aus einem Stream.
         infile.open(fileName, ios::binary | ios::in);
+        if (!infile)
+        {
+            std::cout << "error opening output file\n";
+        }
         /// In diese Funktion wird der Anzahl der Zeichen der übergebenen Datei berchnet
         /// Dies gescheht durch die funktion filesize
         /// wir wandeln die Anzahl der Zeichen zu int und weisen diese an fileSize zu
