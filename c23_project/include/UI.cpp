@@ -79,7 +79,6 @@ Network* UI::defNetworkDeminsion(int x) {
         case 3: return new parallel(arg1, 784, arg2, 10);
         default: return new parallelandsimd(arg1, 784, arg2, 10);
     }
-
 }
 
 void UI::inputTriningData(int& miniBatchSize, int& numTests, float& learningRate) {
@@ -149,7 +148,8 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
     fstream  file;
     file.open(filePfad, std::ios_base::app | std::ios_base::in);
     if (file.is_open()) {
-        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << endl;
+       // file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " " << learningRate << " "<< miniBatchSize;
+        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount();
     }
     file.close();
 
@@ -221,7 +221,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
         fstream file;
         file.open(filePfad, std::ios_base::app | std::ios_base::in);
         if (file.is_open()) {
-            file << "sumOfResult= " << (sumResultProzent) <<"%" << endl;
+            file << " sumOfResult= " << (sumResultProzent) <<"%" << endl;
         }
         file.close();
     }

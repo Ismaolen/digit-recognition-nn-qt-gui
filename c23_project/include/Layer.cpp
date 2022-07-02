@@ -7,19 +7,28 @@ using namespace  std;
 
         Layer::Layer(int neuronCount, int WCount):
                 neuronCount(neuronCount), WCount(WCount){
-            W.resize(neuronCount);
+            //W.resize(neuronCount);
+            W = new float*[neuronCount];
             for (int i = 0; i < neuronCount; i++) {
-                W[i].resize(WCount);
+                //W[i].resize(WCount);
+                W[i] = (new float [WCount]);
             }
-            dEdW.resize(neuronCount);
+            //dEdW.resize(neuronCount);
+            dEdW = new float*[neuronCount];
             for (int i = 0; i < neuronCount; i++) {
-                dEdW[i].resize(WCount);
+                //dEdW[i].resize(WCount);
+                dEdW[i] = (new float [WCount]);
             }
-            a.resize(neuronCount);
-            bias.resize(neuronCount);
-            dEdA.resize(neuronCount);
-            dEdB.resize(neuronCount);
-            z.resize(neuronCount);
+            //a.resize(neuronCount);
+            //bias.resize(neuronCount);
+            //dEdA.resize(neuronCount);
+            //dEdB.resize(neuronCount);
+            //z.resize(neuronCount);
+            bias = (float *)malloc(neuronCount *sizeof( float));
+            a = (float *)malloc(neuronCount *sizeof( float));
+            z = (float *)malloc(neuronCount *sizeof( float));
+            dEdA = (float *)malloc(neuronCount *sizeof( float));
+            dEdB = (float *)malloc(neuronCount *sizeof( float));
             reset();
             randomize();
         }

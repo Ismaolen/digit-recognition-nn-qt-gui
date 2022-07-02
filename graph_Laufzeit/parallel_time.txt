@@ -1,12 +1,6 @@
-6.72106 13.8295 10
-sumOfResult= 87.59%
-13.2246 16.2445 20
-sumOfResult= 91.83%
-19.6649 17.4247 30
-sumOfResult= 92.38%
-26.4496 21.313 40
-sumOfResult= 92.89%
-33.5188 26.632 50
-sumOfResult= 93.28%
-41.3884 33.6511 60
-sumOfResult= 93.63%
+5.11445 5.82649 10 sumOfResult= 86.58%
+6.34046 11.0483 20 sumOfResult= 92.47%
+8.24412 15.516 30 sumOfResult= 92.45%
+10.339 22.0374 40 sumOfResult= 93.02%
+11.9694 24.4702 50 sumOfResult= 94.27%
+13.5211 27.7752 60 sumOfResult= 93.51%

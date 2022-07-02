@@ -26,17 +26,24 @@ public:
 
     int neuronCount; // Steht für die Anzahl der übergebenen Neuronen.
     int WCount; // steht für die Gewicht der übergebene
-    vector<float> a; // steht für den Aktivierungsvector
-    vector<float> z;  // steht für die Hiddensschicht der sich hinter den Aktivierungsschicht befindet.
+    //vector<float> a; // steht für den Aktivierungsvector
+    float *a;
+    //vector<float> z;  // steht für die Hiddensschicht der sich hinter den Aktivierungsschicht befindet.
+    float *z;
     /// Steht für die Anzahl der Schichten eines Neurones,
     /// bzw was für ein Gewicht zwischen den schichten es gibt oder besser gesagt,
     /// wie viel lines zwischen den neuron es gibt
     /// Gewicht m_weight
-    vector<vector<float>> W;
-    vector<float> bias;
-    std::vector<float> dEdA; // ableitung Kostenfunktion zu aktivierungsfunktion
-    std::vector<std::vector<float>> dEdW; // Ableitung der Kosten Funktion nach w // W: Gewichte
-    std::vector<float> dEdB; /// Ableitung der Kostenfunktion nach die B Schichten
+    //vector<vector<float>> W;
+    float **W;
+    //vector<float> bias;
+    float *bias;
+    //std::vector<float> dEdA; // ableitung Kostenfunktion zu aktivierungsfunktion
+    float *dEdA;
+    //std::vector<std::vector<float>> dEdW; // Ableitung der Kosten Funktion nach w // W: Gewichte
+    float **dEdW;
+    //std::vector<float> dEdB; /// Ableitung der Kostenfunktion nach die B Schichten
+    float *dEdB;
 };
 
 

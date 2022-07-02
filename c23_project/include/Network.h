@@ -38,7 +38,7 @@ public:
     int getHiddenCount(){
         return hiddensCount;
     }
-    Network& operator=(const Network &other);
+    //Network& operator=(const Network &other);
 
 private:
     int inLyrCount{};
@@ -47,10 +47,12 @@ private:
     int answer{};
 protected:
     int lyrCount{};
-    vector<Layer*> lyrList;
+    //vector<Layer*> lyrList;
+    Layer **lyrList;
     int outLyrCount{};
     int hiddensCount{};
-    vector<float> correctAnswer;
+    //vector<float> correctAnswer;
+    float *correctAnswer;
 };
 class simd: public Network{
 public:
