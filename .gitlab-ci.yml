@@ -16,7 +16,7 @@ build_neuronalNetwork_GUI:
                 - cd neuronalNetwork_GUI/neuronal_network
                 - qmake -project
                 - qmake neuronal_network.pro
-                - echo "QT += widgets" >> neuronal_network.pro
+                - echo "\nQT += widgets" >> neuronal_network.pro
                 - make
 
 
