@@ -10,7 +10,7 @@ build_neuronalNetwork_GUI:
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
                 - apt-get -y install openjdk-8-jre
-                - apt-get install qt5-default
+                - apt-get install qt5-default --assume-yes
                 - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
