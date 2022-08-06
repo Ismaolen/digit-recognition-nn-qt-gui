@@ -6,6 +6,8 @@ build_neuronalNetwork_GUI:
         stage: build
         tags: [Linux]
         before_script:
+                - ls -l
+                - cd /home/ && ls -l
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
