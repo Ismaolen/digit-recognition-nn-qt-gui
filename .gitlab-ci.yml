@@ -2,7 +2,7 @@ image: neuronalNetwork_GUI
 stages: 
         - build
         - test
-build:
+build_neuronalNetwork_GUI:
         stage: build
         tags: [Linux]
         before_script:
@@ -13,7 +13,7 @@ build:
 
 
 
-test:
+test_neuronalNetwork_GUI:
         stage: test
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
