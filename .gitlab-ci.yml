@@ -12,9 +12,10 @@ build_neuronalNetwork_GUI:
                 - apt-get -y install openjdk-8-jre
                 - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
         script:
-                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
+                - cd neuronalNetwork_GUI/neuronal_network
+                - qmake -project
+                - qmake neuronal_network.proqmake
                 - make
-
 
 
 test_neuronalNetwork_GUI:
