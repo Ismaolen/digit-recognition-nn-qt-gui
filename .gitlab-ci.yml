@@ -7,10 +7,10 @@ build_neuronalNetwork_GUI:
         tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
-                - sudo apt-get install build-essential
-                - sudo apt-get install qtcreator
-                - sudo apt-get install qt5-default
-                - sudo apt install qt6-base-dev
+                - apt-get install build-essential
+                - apt-get install qtcreator
+                - apt-get install qt5-default
+                - apt install qt6-base-dev
         script:
                 - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
                 - make
