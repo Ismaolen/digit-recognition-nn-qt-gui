@@ -7,7 +7,7 @@ build_neuronalNetwork_GUI:
         tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
-                - apt-get install build-essential
+                - apt-get install build-essential Y
                 - apt-get install qtcreator
                 - apt-get install qt5-default
                 - apt install qt6-base-dev
