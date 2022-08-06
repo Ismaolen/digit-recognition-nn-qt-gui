@@ -16,7 +16,10 @@ build_neuronalNetwork_GUI:
                 - cd neuronalNetwork_GUI/neuronal_network
                 - qmake -project
                 - qmake neuronal_network.pro
-                - echo "\nQT += widgets" >> neuronal_network.pro
+                - sed  -i '2i QT       += core gui' filename
+                - sed  -i '3i greaterThan(QT_MAJOR_VERSION, 4): QT += widgets' filename
+                - sed -i '4i CONFIG += c++17'
+                - cat neuronal_network.pro
                 - make
 
 
