@@ -1,4 +1,4 @@
-image: neuronalNetwork_GUI
+image: debian:bullseye
 stages: 
         - build
         - test
