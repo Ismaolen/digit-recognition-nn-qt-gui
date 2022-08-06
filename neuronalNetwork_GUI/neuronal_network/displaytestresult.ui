@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DisplayTestResult</class>
+ <widget class="QWidget" name="DisplayTestResult">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>990</width>
+    <height>674</height>
+   </rect>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>16777215</width>
+    <height>16777211</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="windowOpacity">
+   <double>1.000000000000000</double>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="topMargin">
+    <number>69</number>
+   </property>
+   <item>
+    <layout class="QGridLayout" name="gridLayout" columnstretch="0,0,0,0">
+     <property name="sizeConstraint">
+      <enum>QLayout::SetDefaultConstraint</enum>
+     </property>
+     <property name="leftMargin">
+      <number>33</number>
+     </property>
+     <property name="topMargin">
+      <number>48</number>
+     </property>
+     <property name="rightMargin">
+      <number>60</number>
+     </property>
+     <property name="bottomMargin">
+      <number>74</number>
+     </property>
+     <property name="horizontalSpacing">
+      <number>39</number>
+     </property>
+     <property name="verticalSpacing">
+      <number>6</number>
+     </property>
+     <item row="26" column="0">
+      <widget class="QPushButton" name="setNextNum">
+       <property name="minimumSize">
+        <size>
+         <width>50</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+    border: 1px solid;
+  border-color: #43093D;
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background: rgb(76, 55, 158);
+    color: white;
+    font: bold;
+    width: 64px;
+
+}
+QPushButton:hover {
+    border: 1px solid;
+    border-radius: 12px;
+  background: rgb(52, 113, 173);
+}
+QPushButton:focus {
+    border: 2px solid;
+    border-color: #43093D;
+}
+QPushButton:pressed{
+    background: rgb(52, 113, 173);
+}
+QPushButton:disabled {
+    color: #800080;
+    border-color: #800080;
+    background: #800080;
+}</string>
+       </property>
+       <property name="text">
+        <string>Start show</string>
+       </property>
+      </widget>
+     </item>
+     <item row="21" column="2">
+      <layout class="QVBoxLayout" name="verticalLayout_7">
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item alignment="Qt::AlignBottom">
+        <widget class="QLabel" name="machinAnswerLabel">
+         <property name="minimumSize">
+          <size>
+           <width>250</width>
+           <height>50</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>250</width>
+           <height>50</height>
+          </size>
+         </property>
+         <property name="statusTip">
+          <string/>
+         </property>
+         <property name="whatsThis">
+          <string comment="Machine Answer" extracomment="Machine Answer">Machine Answer</string>
+         </property>
+         <property name="accessibleName">
+          <string extracomment="Machine Answer"/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"> font-family: &quot;Segoe UI&quot;;
+ font-size: 13pt;
+   border: 1px solid;
+  border-color: #404040;
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background: #000000;
+    color: white;
+    font: bold;
+    width: 64px;</string>
+         </property>
+         <property name="text">
+          <string>Machine Answer</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="accumersyLabel">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>45</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>280</width>
+           <height>50</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"> font-family: &quot;Segoe UI&quot;;
+ font-size: 13pt;
+   border: 1px solid;
+  border-color: #404040;
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background: #000000;
+    color: white;
+    font: bold;
+    width: 64px;</string>
+         </property>
+         <property name="text">
+          <string>Accumulated Accuracy</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="21" column="0" alignment="Qt::AlignVCenter">
+      <widget class="QLabel" name="drawNextdigit">
+       <property name="minimumSize">
+        <size>
+         <width>300</width>
+         <height>400</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>300</width>
+         <height>400</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>Cantarell</family>
+         <pointsize>11</pointsize>
+         <italic>false</italic>
+         <bold>false</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color:white;
+background: black;
+border-radius:18px;
+font: 11pt &quot;Cantarell&quot;;</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="20" column="3">
+      <layout class="QVBoxLayout" name="verticalLayout_8"/>
+     </item>
+     <item row="21" column="3">
+      <layout class="QVBoxLayout" name="verticalLayout_9">
+       <property name="bottomMargin">
+        <number>12</number>
+       </property>
+       <item alignment="Qt::AlignBottom">
+        <widget class="QProgressBar" name="answerprozentProgressbar">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>45</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QProgressBar{
+background: qradialgradient(spread:pad, cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 rgba(139, 255, 99, 70), stop:0.35 rgba(255, 188, 188, 80), stop:0.4 rgba(255, 162, 162, 80), stop:0.425 rgba(255, 132, 132, 156), stop:0.44 rgba(252, 128, 128, 80), stop:1 rgba(255, 255, 255, 0));
+color: rgb(255, 255, 255);
+border-style: solid;
+border-radius: 50px;
+text-align: center;
+}
+QProgressBar::chunk{
+	color: rgb(53, 132, 228);
+	background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 rgba(101, 158, 51, 117), stop:1 rgba(255, 255, 255, 255));
+
+}</string>
+         </property>
+         <property name="value">
+          <number>24</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

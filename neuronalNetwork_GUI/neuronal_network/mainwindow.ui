@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1190</width>
+    <height>684</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <family>century gothic</family>
+    <pointsize>-1</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+font-family:century gothic;
+font-size:24px;
+background:url(/home/ismail/Desktop/9_Microprozesstechnik/images/neuronalNetwork.png);</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QFrame" name="frame">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="toolTip">
+       <string/>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background:rgba(0,0,0,0.8);
+border-radius:15px;
+
+
+</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,0,0,0">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>50</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>50</number>
+       </property>
+       <property name="bottomMargin">
+        <number>75</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>10</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>75</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color:white;
+background:transparent;
+font: 800 20pt &quot;Cantarell&quot;;
+
+color: rgb(235, 226, 226);
+
+</string>
+         </property>
+         <property name="text">
+          <string>  Neuronal network</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="startCostumTestData">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>60</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>ArrowCursor</cursorShape>
+         </property>
+         <property name="acceptDrops">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton{
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+    border: 1px solid;
+  border-color: #43093D;
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: rgb(76, 55, 158);
+    color: white;
+    font: bold;
+    width: 64px;
+
+}
+QPushButton:hover {
+    border: 1px solid;
+    border-radius: 12px;
+  background-color: rgb(52, 113, 173);
+}
+QPushButton:focus {
+    outline-color: transparent;
+    border: 2px solid;
+    border-color: #43093D;
+}
+QPushButton:pressed{
+    background-color: rgb(52, 113, 173);
+}
+QPushButton:disabled {
+    color: #800080;
+    border-color: #800080;
+    background-color: #800080;
+}</string>
+         </property>
+         <property name="text">
+          <string>Start digits recongtion with costum setting</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="startDefualtTestDate">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>60</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>ArrowCursor</cursorShape>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="autoFillBackground">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton{
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+    border: 1px solid;
+    border-color: rgb(46, 103, 156);
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: rgb(129, 28, 69);
+    color: white;
+    font: bold;
+    width: 64px;
+}
+QPushButton:hover {
+    border: 1px solid;
+    border-radius: 12px;
+  background-color: rgb(52, 113, 173);
+}
+QPushButton:focus {
+    outline-color: transparent;
+    border: 2px solid;
+    border-color: rgb(151, 195, 243);
+}
+QPushButton:pressed{
+    background-color: rgb(52, 113, 173);
+}
+QPushButton:disabled {
+    color: #800080;
+    border-color: #800080;
+    background-color: #800080;
+}</string>
+         </property>
+         <property name="text">
+          <string>Start digits recongtion with defualt setting</string>
+         </property>
+         <property name="checkable">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="programExit">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>60</height>
+          </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>ArrowCursor</cursorShape>
+         </property>
+         <property name="statusTip">
+          <string/>
+         </property>
+         <property name="whatsThis">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;what is that&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton{
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+    border: 1px solid;
+    border-color: rgb(46, 103, 156);
+    border-radius: 12px; 
+    padding-right: 12px; 
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #34165A;
+    color: white;
+    font: bold;
+    width: 64px;
+}
+QPushButton:hover {
+    border: 1px solid;
+    border-radius: 12px;
+  background-color: rgb(52, 113, 173);
+}
+QPushButton:focus {
+    outline-color: transparent;
+    border: 2px solid;
+    border-color: rgb(151, 195, 243);
+}
+QPushButton:pressed{
+    background-color: rgb(52, 113, 173);
+}
+QPushButton:disabled {
+    color: #800080;
+    border-color: #800080;
+    background-color: #800080;
+}</string>
+         </property>
+         <property name="text">
+          <string>Qouit Program</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1190</width>
+     <height>33</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
