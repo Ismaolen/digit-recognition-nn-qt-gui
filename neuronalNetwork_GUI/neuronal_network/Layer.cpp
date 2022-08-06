@@ -2,6 +2,8 @@
 // Created by ismail on 10.06.22.
 //
 #include "Layer.h"
+#include <cstdlib>
+#include <stdlib.h>
 using namespace  std;
 /// \brief Implementierung  Ein Konstruktur
 
