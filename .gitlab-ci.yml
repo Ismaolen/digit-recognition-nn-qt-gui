@@ -9,7 +9,7 @@ build_neuronalNetwork_GUI:
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
-                - apt-get -y install openjdk-11-jre
+                - apt-get -y install openjdk-8-jre
                 - apt-get install qt5-default
                 - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
         script:
