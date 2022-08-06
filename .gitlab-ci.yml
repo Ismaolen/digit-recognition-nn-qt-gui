@@ -26,9 +26,7 @@ build_neuronalNetwork_GUI:
 
 test_neuronalNetwork_GUI:
         stage: test
-        before_script:
-                - apt-get update && apt-get install -y make gcc g++
         
         script:
-                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
+                - cd neuronalNetwork_GUI/neuronal_network/
                 - ./neuronal_network
