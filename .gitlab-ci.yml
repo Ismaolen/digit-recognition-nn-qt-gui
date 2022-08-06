@@ -1,8 +1,8 @@
 image: debian:bullseye
 build:
 stages:
-	- build
-	- test
+	 build
+	 test
 
 tags: [Linux]
 
