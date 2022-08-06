@@ -15,7 +15,7 @@ build_neuronalNetwork_GUI:
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
                 - qmake -project
-                - qmake neuronal_network.proqmake
+                - qmake neuronal_network.pro
                 - make
 
 
