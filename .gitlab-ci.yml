@@ -7,8 +7,8 @@ build_neuronalNetwork_GUI:
         tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
-                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
         script:
+                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
                 - make
 
 
@@ -17,6 +17,7 @@ test_neuronalNetwork_GUI:
         stage: test
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
-                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
+        
         script:
+                - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
                 - ./neuronal_network
