@@ -14,12 +14,12 @@ build_neuronalNetwork_GUI:
                 - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
-                - qmake -project
+               # - qmake -project
                 - qmake neuronal_network.pro
-                - sed  -i '2i QT += core gui'  neuronal_network.pro
-                - sed  -i '3i greaterThan(QT_MAJOR_VERSION, 4):'  neuronal_network.pro
-                - sed  -i '4i QT += widgets'  neuronal_network.pro
-                - sed -i '5i CONFIG += c++17'  neuronal_network.pro
+                #- sed  -i '2i QT += core gui'  neuronal_network.pro
+                #- sed  -i '3i greaterThan(QT_MAJOR_VERSION, 4):'  neuronal_network.pro
+                #- sed  -i '4i QT += widgets'  neuronal_network.pro
+                #- sed -i '5i CONFIG += c++17'  neuronal_network.pro
                 - cat neuronal_network.pro
                 - make
 
