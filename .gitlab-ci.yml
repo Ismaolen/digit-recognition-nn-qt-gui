@@ -6,12 +6,11 @@ build_neuronalNetwork_GUI:
         stage: build
         tags: [Linux]
         before_script:
-                - ls -l
-                - cd /home/ && ls -l
+                - apt-get -y install openjdk-8-jre qtcreator build-essential
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
-                #- apt-get install qtbase6-dev qtchooser qt6-qmake qtbase6-dev-tools -y
+                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
         script:
                 - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
                 - make
