@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Minist_Data/train_images_idx3_ubyte</file>
+    </qresource>
+</RCC>

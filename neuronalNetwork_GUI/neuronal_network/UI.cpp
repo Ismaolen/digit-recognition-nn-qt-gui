@@ -7,6 +7,7 @@
 #include "UI.h"
 #include "ui_progressloading.h"
 #include <qapplication.h>
+
 typedef Network Nw;
 typedef Reader Rd;
 void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &testLabels){
@@ -17,10 +18,10 @@ void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &t
     /// Das label Datei beinhaltet die richtigen Antworten und diese dient den Vergleich der Ergebnise des
     /// neuronalen netzes und die richtigen Ergebnissen
 
-    Reader file1("/mnt/c/Users/train-images.idx3-ubyte"),
-           file2("/mnt/c/Users/train-labels.idx1-ubyte"),
-           file3("/mnt/c/Users/t10k-images.idx3-ubyte"),
-           file4("/mnt/c/Users/t10k-labels.idx1-ubyte");
+    Reader file1("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_images_idx3_ubyte"),
+           file2("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_labels_idx1_ubyte"),
+           file3("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/t10k_images_idx3_ubyte"),
+           file4("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/t10k_labels_idx1_ubyte");
     images = file1;
     labels = file2;
     testImages = file3;

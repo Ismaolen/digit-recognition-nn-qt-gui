@@ -1,0 +1,25 @@
+image: debian:bullseye
+build:
+stages:
+	- build
+	- test
+
+tags: [Linux]
+
+before_script:
+- apt-get update && apt-get install -y make gcc g++
+#mingw-w64
+build_neuronalNetWork_GUI:
+	stage: build
+	script:
+		- cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
+		- make
+	tags:
+		- build
+
+test_neuronalNetWork_GUI:
+	stage: test
+	script:
+		- ./neuronal_network
+	tags:
+		- test

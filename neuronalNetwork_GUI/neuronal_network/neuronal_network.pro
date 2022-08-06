@@ -43,5 +43,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
-    ../images/neuronalNetwork.jpg \
-    ../images/neuronalNetwork.png
+    ../images/neuronalNetwork.jpg
+
+RESOURCES += \
+    img.qrc

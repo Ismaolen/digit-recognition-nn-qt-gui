@@ -29,7 +29,7 @@
    <string notr="true">
 font-family:century gothic;
 font-size:24px;
-background:url(/home/ismail/Desktop/9_Microprozesstechnik/images/neuronalNetwork.png);</string>
+background:url(:/images/neuronalNetwork.png);</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">

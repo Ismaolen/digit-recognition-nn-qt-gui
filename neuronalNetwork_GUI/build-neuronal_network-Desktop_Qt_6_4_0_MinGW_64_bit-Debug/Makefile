@@ -40,7 +40,7 @@ DISTNAME      = neuronal_network1.0.0
 DISTDIR = /home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.tmp/neuronal_network1.0.0
 LINK          = g++
 LFLAGS        = -Wl,-rpath,/home/ismail/applacation/Qt/6.4.0/gcc_64/lib -Wl,-rpath-link,/home/ismail/applacation/Qt/6.4.0/gcc_64/lib
-LIBS          = $(SUBLIBS) -fopenmp -ffast-math -O2 /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Widgets.so /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Gui.so /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Core.so -lpthread    
+LIBS          = $(SUBLIBS) -fopenmp -ffast-math -O2 /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Widgets.so /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Gui.so /home/ismail/applacation/Qt/6.4.0/gcc_64/lib/libQt6Core.so -lpthread  
 AR            = ar cqs
 RANLIB        = 
 SED           = sed
@@ -60,7 +60,8 @@ SOURCES       = ../neuronal_network/Layer.cpp \
 		../neuronal_network/main.cpp \
 		../neuronal_network/mainwindow.cpp \
 		../neuronal_network/progressloading.cpp \
-		../neuronal_network/testwithcostumsetting.cpp moc_displaytestresult.cpp \
+		../neuronal_network/testwithcostumsetting.cpp qrc_img.cpp \
+		moc_displaytestresult.cpp \
 		moc_mainwindow.cpp \
 		moc_progressloading.cpp \
 		moc_testwithcostumsetting.cpp
@@ -73,12 +74,12 @@ OBJECTS       = Layer.o \
 		mainwindow.o \
 		progressloading.o \
 		testwithcostumsetting.o \
+		qrc_img.o \
 		moc_displaytestresult.o \
 		moc_mainwindow.o \
 		moc_progressloading.o \
 		moc_testwithcostumsetting.o
 DIST          = ../images/neuronalNetwork.jpg \
-		../images/neuronalNetwork.png \
 		../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/spec_pre.prf \
 		../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/common/unix.conf \
 		../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/common/linux.conf \
@@ -667,6 +668,7 @@ Makefile: ../neuronal_network/neuronal_network.pro ../../../../applacation/Qt/6.
 		../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/yacc.prf \
 		../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/lex.prf \
 		../neuronal_network/neuronal_network.pro \
+		../neuronal_network/img.qrc \
 		../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Widgets.prl \
 		../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Gui.prl \
 		../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Core.prl
@@ -952,6 +954,7 @@ Makefile: ../neuronal_network/neuronal_network.pro ../../../../applacation/Qt/6.
 ../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/yacc.prf:
 ../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/lex.prf:
 ../neuronal_network/neuronal_network.pro:
+../neuronal_network/img.qrc:
 ../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Widgets.prl:
 ../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Gui.prl:
 ../../../../applacation/Qt/6.4.0/gcc_64/lib/libQt6Core.prl:
@@ -969,6 +972,7 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
+	$(COPY_FILE) --parents ../neuronal_network/img.qrc $(DISTDIR)/
 	$(COPY_FILE) --parents ../../../../applacation/Qt/6.4.0/gcc_64/mkspecs/features/data/dummy.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../neuronal_network/Layer.h ../neuronal_network/Network.h ../neuronal_network/Reader.h ../neuronal_network/UI.h ../neuronal_network/displaytestresult.h ../neuronal_network/mainwindow.h ../neuronal_network/progressloading.h ../neuronal_network/testwithcostumsetting.h $(DISTDIR)/
 	$(COPY_FILE) --parents ../neuronal_network/Layer.cpp ../neuronal_network/Network.cpp ../neuronal_network/Reader.cpp ../neuronal_network/UI.cpp ../neuronal_network/displaytestresult.cpp ../neuronal_network/main.cpp ../neuronal_network/mainwindow.cpp ../neuronal_network/progressloading.cpp ../neuronal_network/testwithcostumsetting.cpp $(DISTDIR)/
@@ -996,8 +1000,14 @@ check: first
 
 benchmark: first
 
-compiler_rcc_make_all:
+compiler_rcc_make_all: qrc_img.cpp
 compiler_rcc_clean:
+	-$(DEL_FILE) qrc_img.cpp
+qrc_img.cpp: ../neuronal_network/img.qrc \
+		../../../../applacation/Qt/6.4.0/gcc_64/libexec/rcc \
+		../neuronal_network/images/neuronalNetwork.png
+	/home/ismail/applacation/Qt/6.4.0/gcc_64/libexec/rcc -name img ../neuronal_network/img.qrc -o qrc_img.cpp
+
 compiler_moc_predefs_make_all: moc_predefs.h
 compiler_moc_predefs_clean:
 	-$(DEL_FILE) moc_predefs.h
@@ -1666,7 +1676,7 @@ compiler_yacc_impl_make_all:
 compiler_yacc_impl_clean:
 compiler_lex_make_all:
 compiler_lex_clean:
-compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_uic_clean 
+compiler_clean: compiler_rcc_clean compiler_moc_predefs_clean compiler_moc_header_clean compiler_uic_clean 
 
 ####### Compile
 
@@ -2832,6 +2842,9 @@ testwithcostumsetting.o: ../neuronal_network/testwithcostumsetting.cpp ../neuron
 		../../../../applacation/Qt/6.4.0/gcc_64/include/QtWidgets/qpushbutton.h \
 		../../../../applacation/Qt/6.4.0/gcc_64/include/QtWidgets/qabstractbutton.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o testwithcostumsetting.o ../neuronal_network/testwithcostumsetting.cpp
+
+qrc_img.o: qrc_img.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qrc_img.o qrc_img.cpp
 
 moc_displaytestresult.o: moc_displaytestresult.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_displaytestresult.o moc_displaytestresult.cpp

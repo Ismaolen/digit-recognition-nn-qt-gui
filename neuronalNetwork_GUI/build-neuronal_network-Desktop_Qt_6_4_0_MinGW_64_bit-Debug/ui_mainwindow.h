@@ -48,7 +48,7 @@ public:
         MainWindow->setStyleSheet(QString::fromUtf8("\n"
 "font-family:century gothic;\n"
 "font-size:24px;\n"
-"background:url(/home/ismail/Desktop/9_Microprozesstechnik/images/neuronalNetwork.png);"));
+"background:url(:/images/neuronalNetwork.png);"));
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         verticalLayout = new QVBoxLayout(centralwidget);

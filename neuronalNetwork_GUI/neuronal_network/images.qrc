@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/new/prefix1"/>
+    <qresource prefix="/new/prefix2">
+        <file>Minist_Data/train_labels_idx1_ubyte.txt</file>
+        <file>Minist_Data/train_images_idx3_ubyte</file>
+        <file>Minist_Data/t10k_labels_idx1_ubyte.txt</file>
+        <file>Minist_Data/t10k_images_idx3_ubyte</file>
+    </qresource>
+</RCC>

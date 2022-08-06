@@ -29,7 +29,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -39,7 +39,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -63,10 +63,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Layer.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Layer.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Layer.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Layer.cpp"
 },
 {
     "arguments": [
@@ -98,7 +98,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -108,7 +108,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -132,10 +132,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Network.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Network.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Network.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Network.cpp"
 },
 {
     "arguments": [
@@ -167,7 +167,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -177,7 +177,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -201,10 +201,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Reader.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Reader.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Reader.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Reader.cpp"
 },
 {
     "arguments": [
@@ -236,7 +236,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -246,7 +246,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -270,10 +270,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/UI.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/UI.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/UI.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/UI.cpp"
 },
 {
     "arguments": [
@@ -305,7 +305,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -315,7 +315,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -339,10 +339,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/displaytestresult.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/displaytestresult.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/displaytestresult.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/displaytestresult.cpp"
 },
 {
     "arguments": [
@@ -374,7 +374,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -384,7 +384,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -408,10 +408,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/main.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/main.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/main.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/main.cpp"
 },
 {
     "arguments": [
@@ -443,7 +443,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -453,7 +453,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -477,10 +477,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/mainwindow.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/mainwindow.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/mainwindow.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/mainwindow.cpp"
 },
 {
     "arguments": [
@@ -512,7 +512,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -522,7 +522,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -546,10 +546,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/progressloading.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/progressloading.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/progressloading.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/progressloading.cpp"
 },
 {
     "arguments": [
@@ -581,7 +581,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -591,7 +591,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -615,10 +615,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/testwithcostumsetting.cpp"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/testwithcostumsetting.cpp"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/testwithcostumsetting.cpp"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/testwithcostumsetting.cpp"
 },
 {
     "arguments": [
@@ -650,7 +650,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -660,7 +660,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -684,10 +684,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Layer.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Layer.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Layer.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Layer.h"
 },
 {
     "arguments": [
@@ -719,7 +719,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -729,7 +729,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -753,10 +753,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Network.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Network.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Network.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Network.h"
 },
 {
     "arguments": [
@@ -788,7 +788,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -798,7 +798,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -822,10 +822,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Reader.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Reader.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/Reader.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/Reader.h"
 },
 {
     "arguments": [
@@ -857,7 +857,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -867,7 +867,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -891,10 +891,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/UI.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/UI.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/UI.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/UI.h"
 },
 {
     "arguments": [
@@ -926,7 +926,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -936,7 +936,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -960,10 +960,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/displaytestresult.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/displaytestresult.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/displaytestresult.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/displaytestresult.h"
 },
 {
     "arguments": [
@@ -995,7 +995,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1005,7 +1005,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1029,10 +1029,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/mainwindow.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/mainwindow.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/mainwindow.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/mainwindow.h"
 },
 {
     "arguments": [
@@ -1064,7 +1064,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1074,7 +1074,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1098,10 +1098,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/progressloading.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/progressloading.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/progressloading.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/progressloading.h"
 },
 {
     "arguments": [
@@ -1133,7 +1133,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1143,7 +1143,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1167,10 +1167,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/testwithcostumsetting.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/testwithcostumsetting.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network/testwithcostumsetting.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/testwithcostumsetting.h"
 },
 {
     "arguments": [
@@ -1202,7 +1202,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1212,7 +1212,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1236,10 +1236,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_mainwindow.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_testwithcostumsetting.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_mainwindow.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_testwithcostumsetting.h"
 },
 {
     "arguments": [
@@ -1271,7 +1271,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1281,7 +1281,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1305,10 +1305,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_testwithcostumsetting.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_displaytestresult.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_testwithcostumsetting.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_displaytestresult.h"
 },
 {
     "arguments": [
@@ -1340,7 +1340,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1350,7 +1350,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1374,10 +1374,10 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_displaytestresult.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_mainwindow.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_displaytestresult.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_mainwindow.h"
 },
 {
     "arguments": [
@@ -1409,7 +1409,7 @@
         "-I",
         "/home/ismail/applacation/Qt/Tools/QtCreator/share/qtcreator/cplusplus/wrappedQtHeaders/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/neuronal_network",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include",
         "-I",
@@ -1419,7 +1419,7 @@
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/include/QtCore",
         "-I",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug",
         "-I",
         "/home/ismail/applacation/Qt/6.4.0/gcc_64/mkspecs/linux-g++",
         "-isystem",
@@ -1443,9 +1443,9 @@
         "-ferror-limit=1000",
         "-x",
         "c++-header",
-        "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_progressloading.h"
+        "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_progressloading.h"
     ],
-    "directory": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
-    "file": "/home/ismail/Desktop/9_Microprozesstechnik/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_progressloading.h"
+    "directory": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/.qtc_clangd",
+    "file": "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/ui_progressloading.h"
 }
 ]

@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/neuronalNetwork.png</file>
+    </qresource>
+</RCC>
