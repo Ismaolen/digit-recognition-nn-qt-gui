@@ -1,6 +1,9 @@
-
+stages: 
+        - build
+        - test
 build:
         stages: build
+        tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
                 - cd neuronalNetwork_GUI/build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Debug/
