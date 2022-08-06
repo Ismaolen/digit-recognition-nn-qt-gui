@@ -2,31 +2,27 @@ image: debian:stretch
 stages: 
         - build
         - test
-build_neuronalNetwork_GUI:
-        stage: build
-        tags: [Linux]
-        before_script:    
+before_script:    
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
                 - apt-get -y install openjdk-8-jre
                 - apt-get install qt5-default --assume-yes
-                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y
+                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y        
+build_neuronalNetwork_GUI:
+        stage: build
+        tags: [Linux]
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
-               # - qmake -project
                 - qmake neuronal_network.pro
-                #- sed  -i '2i QT += core gui'  neuronal_network.pro
-                #- sed  -i '3i greaterThan(QT_MAJOR_VERSION, 4):'  neuronal_network.pro
-                #- sed  -i '4i QT += widgets'  neuronal_network.pro
-                #- sed -i '5i CONFIG += c++17'  neuronal_network.pro
                 - cat neuronal_network.pro
                 - make
-
-
 test_neuronalNetwork_GUI:
         stage: test
-        
+        tags: [Linux]
         script:
-                - cd neuronalNetwork_GUI/neuronal_network/
+                - cd neuronalNetwork_GUI/neuronal_network
+                - qmake neuronal_network.pro
+                - cat neuronal_network.pro
+                - make
                 - ./neuronal_network
