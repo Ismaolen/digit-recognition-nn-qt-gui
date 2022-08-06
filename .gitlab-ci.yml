@@ -1,8 +1,9 @@
+image: neuronalNetwork_GUI
 stages: 
         - build
         - test
 build:
-        stages: build
+        stage: build
         tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++
