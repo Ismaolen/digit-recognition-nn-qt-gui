@@ -90,7 +90,7 @@ public:
 "{\n"
 "	background:transparent;\n"
 "	border:none;\n"
-"	color:#717072;\n"
+"color:white;\n"
 "	border-bottom:1px solid #717072;\n"
 "}"));
         hiddenLineEdit->setText(QString::fromUtf8(""));
@@ -106,7 +106,7 @@ public:
 "{\n"
 "	background:transparent;\n"
 "	border:none;\n"
-"	color:#717072;\n"
+"	color:white;\n"
 "	border-bottom:1px solid #717072;\n"
 "}"));
 
@@ -118,7 +118,7 @@ public:
 "{\n"
 "	background:transparent;\n"
 "	border:none;\n"
-"	color:#717072;\n"
+"color:white;\n"
 "	border-bottom:1px solid #717072;\n"
 "}"));
 

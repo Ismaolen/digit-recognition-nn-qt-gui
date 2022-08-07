@@ -102,7 +102,7 @@ background:rgba(0,0,0,0.8);
 {
 	background:transparent;
 	border:none;
-	color:#717072;
+color:white;
 	border-bottom:1px solid #717072;
 }</string>
             </property>
@@ -133,7 +133,7 @@ background:rgba(0,0,0,0.8);
 {
 	background:transparent;
 	border:none;
-	color:#717072;
+	color:white;
 	border-bottom:1px solid #717072;
 }</string>
             </property>
@@ -152,7 +152,7 @@ background:rgba(0,0,0,0.8);
 {
 	background:transparent;
 	border:none;
-	color:#717072;
+color:white;
 	border-bottom:1px solid #717072;
 }</string>
             </property>

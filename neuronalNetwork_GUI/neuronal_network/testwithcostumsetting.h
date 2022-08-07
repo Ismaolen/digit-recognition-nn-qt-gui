@@ -17,9 +17,7 @@ public:
     ~testWithCostumSetting();
 
 private slots:
-
     void on_registerDataButton_clicked();
-
 private:
     Ui::testWithCostumSetting *ui;
     int hiddenNum;
