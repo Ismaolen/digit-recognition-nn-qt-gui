@@ -84,7 +84,7 @@ clean: compiler_clean
 	-$(DEL_FILE) release\main.o release\mainwindow.o release\moc_mainwindow.o
 
 distclean: clean 
-	-$(DEL_FILE) "C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester 3\9_Microprozesstechnik\build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Profile\release\neuronal_network.exe.debug" .qmake.stash
+	-$(DEL_FILE) "C:\Users\husen\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester 3\9_Microprozesstechnik\build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Profile\release\neuronal_network.exe.debug" .qmake.stash
 	-$(DEL_FILE) $(DESTDIR_TARGET)
 	-$(DEL_FILE) Makefile.Release
 

@@ -45,6 +45,7 @@ void MainWindow::on_startDefualtTestDate_clicked() // if Pressed will be start t
 //ui->startCostumTestData->setVisible(false); // to hide sum button
 
     testResult = new DisplayTestResult(this, progress);   // Creat QWidget for Drawing on MainWindow
+    setCentralWidget(testResult);           // to draw QWidget on all MainWindow
     testResult->show();                         // draw QWidget on Drawing on Mainwindow
 
 
@@ -53,8 +54,13 @@ void MainWindow::on_startDefualtTestDate_clicked() // if Pressed will be start t
 
 void MainWindow::on_startCostumTestData_clicked()
 {
+
+    int hiddenNum = 0;
+    int testNum = 0;
+    float learningRate = 0.0f;
     ui->centralwidget->setVisible(false);
-    costum = new testWithCostumSetting(this);
+    costum = new testWithCostumSetting(hiddenNum, testNum, learningRate, this);
+    setCentralWidget(costum);
     costum->show();
 
 }

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>945</width>
-    <height>691</height>
+    <width>995</width>
+    <height>659</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -45,7 +45,7 @@ color: white;
     <widget class="QProgressBar" name="progressLoading">
      <property name="minimumSize">
       <size>
-       <width>50</width>
+       <width>0</width>
        <height>35</height>
       </size>
      </property>

@@ -459,7 +459,7 @@ all: release-all debug-all  FORCE
 clean: release-clean debug-clean  FORCE
 distclean: release-distclean debug-distclean  FORCE
 	-$(DEL_FILE) Makefile
-	-$(DEL_FILE) "C:\Users\ismai\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester 3\9_Microprozesstechnik\build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Profile\neuronal_network.exe.debug" .qmake.stash
+	-$(DEL_FILE) "C:\Users\husen\OneDrive - Hochschule für Technik und Wirtschaft Berlin\Desktop\Semester 3\9_Microprozesstechnik\build-neuronal_network-Desktop_Qt_6_4_0_MinGW_64_bit-Profile\neuronal_network.exe.debug" .qmake.stash
 
 release-mocclean:
 	$(MAKE) -f $(MAKEFILE).Release mocclean

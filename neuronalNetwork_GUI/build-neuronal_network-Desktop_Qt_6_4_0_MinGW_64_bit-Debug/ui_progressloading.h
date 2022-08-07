@@ -31,7 +31,7 @@ public:
     {
         if (ProgressLoading->objectName().isEmpty())
             ProgressLoading->setObjectName("ProgressLoading");
-        ProgressLoading->resize(945, 691);
+        ProgressLoading->resize(995, 659);
         verticalLayout = new QVBoxLayout(ProgressLoading);
         verticalLayout->setObjectName("verticalLayout");
         triningDataTextBrowser = new QTextBrowser(ProgressLoading);
@@ -54,7 +54,7 @@ public:
 
         progressLoading = new QProgressBar(ProgressLoading);
         progressLoading->setObjectName("progressLoading");
-        progressLoading->setMinimumSize(QSize(50, 35));
+        progressLoading->setMinimumSize(QSize(0, 35));
         progressLoading->setMaximumSize(QSize(16777215, 16777215));
         progressLoading->setValue(24);
 

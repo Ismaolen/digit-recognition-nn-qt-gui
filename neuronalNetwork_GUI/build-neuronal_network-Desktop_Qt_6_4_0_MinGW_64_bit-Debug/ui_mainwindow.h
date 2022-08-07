@@ -40,7 +40,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(1190, 684);
+        MainWindow->resize(1190, 692);
         MainWindow->setMinimumSize(QSize(0, 0));
         QFont font;
         font.setFamilies({QString::fromUtf8("century gothic")});

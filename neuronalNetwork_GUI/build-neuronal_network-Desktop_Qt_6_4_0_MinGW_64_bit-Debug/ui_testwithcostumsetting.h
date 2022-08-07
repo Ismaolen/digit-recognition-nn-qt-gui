@@ -11,8 +11,13 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QFrame>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QPushButton>
+#include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
 QT_BEGIN_NAMESPACE
@@ -20,63 +25,206 @@ QT_BEGIN_NAMESPACE
 class Ui_testWithCostumSetting
 {
 public:
-    QPushButton *pushButton;
-    QLineEdit *lineEdit;
-    QLineEdit *lineEdit_2;
-    QLineEdit *lineEdit_3;
-    QLineEdit *lineEdit_4;
+    QVBoxLayout *verticalLayout_2;
+    QFrame *frame;
+    QVBoxLayout *verticalLayout_3;
+    QGridLayout *gridLayout;
+    QHBoxLayout *horizontalLayout_2;
+    QLineEdit *hiddenLineEdit;
+    QLineEdit *learnRatLineEdit;
+    QLineEdit *numTestLineEidit;
+    QVBoxLayout *verticalLayout;
+    QHBoxLayout *horizontalLayout;
+    QLabel *label_2;
+    QLabel *label_3;
+    QLabel *label_5;
+    QHBoxLayout *horizontalLayout_7;
+    QLabel *label;
+    QHBoxLayout *horizontalLayout_4;
+    QPushButton *registerDataButton;
 
     void setupUi(QWidget *testWithCostumSetting)
     {
         if (testWithCostumSetting->objectName().isEmpty())
             testWithCostumSetting->setObjectName("testWithCostumSetting");
-        testWithCostumSetting->resize(752, 439);
-        testWithCostumSetting->setStyleSheet(QString::fromUtf8("background-color: rgb(61, 56, 70);"));
-        pushButton = new QPushButton(testWithCostumSetting);
-        pushButton->setObjectName("pushButton");
-        pushButton->setGeometry(QRect(250, 180, 201, 51));
-        pushButton->setStyleSheet(QString::fromUtf8("font: 700 12pt \"DejaVu Sans\";\n"
-"background-color: rgb(59, 32, 60);"));
-        lineEdit = new QLineEdit(testWithCostumSetting);
-        lineEdit->setObjectName("lineEdit");
-        lineEdit->setGeometry(QRect(30, 120, 141, 31));
-        QPalette palette;
-        QBrush brush(QColor(61, 56, 70, 255));
-        brush.setStyle(Qt::SolidPattern);
-        palette.setBrush(QPalette::Active, QPalette::Button, brush);
-        QBrush brush1(QColor(0, 0, 0, 255));
-        brush1.setStyle(Qt::SolidPattern);
-        palette.setBrush(QPalette::Active, QPalette::Text, brush1);
-        palette.setBrush(QPalette::Active, QPalette::Base, brush);
-        palette.setBrush(QPalette::Active, QPalette::Window, brush);
-        QBrush brush2(QColor(246, 245, 244, 255));
-        brush2.setStyle(Qt::SolidPattern);
-        palette.setBrush(QPalette::Active, QPalette::HighlightedText, brush2);
-        palette.setBrush(QPalette::Inactive, QPalette::Button, brush);
-        QBrush brush3(QColor(231, 231, 231, 255));
-        brush3.setStyle(Qt::SolidPattern);
-        palette.setBrush(QPalette::Inactive, QPalette::Text, brush3);
-        palette.setBrush(QPalette::Inactive, QPalette::Base, brush);
-        palette.setBrush(QPalette::Inactive, QPalette::Window, brush);
-        palette.setBrush(QPalette::Inactive, QPalette::HighlightedText, brush3);
-        palette.setBrush(QPalette::Disabled, QPalette::Button, brush);
-        QBrush brush4(QColor(255, 255, 255, 127));
-        brush4.setStyle(Qt::SolidPattern);
-        palette.setBrush(QPalette::Disabled, QPalette::Text, brush4);
-        palette.setBrush(QPalette::Disabled, QPalette::Base, brush);
-        palette.setBrush(QPalette::Disabled, QPalette::Window, brush);
-        palette.setBrush(QPalette::Disabled, QPalette::HighlightedText, brush3);
-        lineEdit->setPalette(palette);
-        lineEdit_2 = new QLineEdit(testWithCostumSetting);
-        lineEdit_2->setObjectName("lineEdit_2");
-        lineEdit_2->setGeometry(QRect(360, 120, 141, 31));
-        lineEdit_3 = new QLineEdit(testWithCostumSetting);
-        lineEdit_3->setObjectName("lineEdit_3");
-        lineEdit_3->setGeometry(QRect(530, 120, 151, 31));
-        lineEdit_4 = new QLineEdit(testWithCostumSetting);
-        lineEdit_4->setObjectName("lineEdit_4");
-        lineEdit_4->setGeometry(QRect(200, 120, 141, 31));
-        lineEdit_4->setStyleSheet(QString::fromUtf8("background-color: rgb(255, 255, 255);"));
+        testWithCostumSetting->resize(1145, 605);
+        testWithCostumSetting->setStyleSheet(QString::fromUtf8(""));
+        verticalLayout_2 = new QVBoxLayout(testWithCostumSetting);
+        verticalLayout_2->setObjectName("verticalLayout_2");
+        frame = new QFrame(testWithCostumSetting);
+        frame->setObjectName("frame");
+        frame->setMinimumSize(QSize(80, 80));
+        frame->setMaximumSize(QSize(16777215, 16777215));
+        frame->setStyleSheet(QString::fromUtf8("*{\n"
+"	font-family: century gothic;\n"
+"	font-size:24px;\n"
+"}\n"
+"QFrame{	\n"
+"background:rgba(0,0,0,0.8);\n"
+"	border-radius:15px;\n"
+"}\n"
+"\n"
+"\n"
+"\n"
+"\n"
+"\n"
+"\n"
+""));
+        frame->setFrameShape(QFrame::StyledPanel);
+        frame->setFrameShadow(QFrame::Raised);
+        verticalLayout_3 = new QVBoxLayout(frame);
+        verticalLayout_3->setObjectName("verticalLayout_3");
+        gridLayout = new QGridLayout();
+        gridLayout->setObjectName("gridLayout");
+        gridLayout->setSizeConstraint(QLayout::SetMinAndMaxSize);
+        gridLayout->setHorizontalSpacing(39);
+        gridLayout->setVerticalSpacing(5);
+        gridLayout->setContentsMargins(33, 100, 33, 117);
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setSpacing(25);
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        horizontalLayout_2->setContentsMargins(0, 0, 0, 14);
+        hiddenLineEdit = new QLineEdit(frame);
+        hiddenLineEdit->setObjectName("hiddenLineEdit");
+        hiddenLineEdit->setStyleSheet(QString::fromUtf8("QLineEdit\n"
+"{\n"
+"	background:transparent;\n"
+"	border:none;\n"
+"	color:#717072;\n"
+"	border-bottom:1px solid #717072;\n"
+"}"));
+        hiddenLineEdit->setText(QString::fromUtf8(""));
+        hiddenLineEdit->setCursorPosition(0);
+        hiddenLineEdit->setCursorMoveStyle(Qt::VisualMoveStyle);
+        hiddenLineEdit->setClearButtonEnabled(false);
+
+        horizontalLayout_2->addWidget(hiddenLineEdit);
+
+        learnRatLineEdit = new QLineEdit(frame);
+        learnRatLineEdit->setObjectName("learnRatLineEdit");
+        learnRatLineEdit->setStyleSheet(QString::fromUtf8("QLineEdit\n"
+"{\n"
+"	background:transparent;\n"
+"	border:none;\n"
+"	color:#717072;\n"
+"	border-bottom:1px solid #717072;\n"
+"}"));
+
+        horizontalLayout_2->addWidget(learnRatLineEdit);
+
+        numTestLineEidit = new QLineEdit(frame);
+        numTestLineEidit->setObjectName("numTestLineEidit");
+        numTestLineEidit->setStyleSheet(QString::fromUtf8("QLineEdit\n"
+"{\n"
+"	background:transparent;\n"
+"	border:none;\n"
+"	color:#717072;\n"
+"	border-bottom:1px solid #717072;\n"
+"}"));
+
+        horizontalLayout_2->addWidget(numTestLineEidit);
+
+
+        gridLayout->addLayout(horizontalLayout_2, 3, 1, 1, 1);
+
+        verticalLayout = new QVBoxLayout();
+        verticalLayout->setSpacing(9);
+        verticalLayout->setObjectName("verticalLayout");
+        verticalLayout->setSizeConstraint(QLayout::SetDefaultConstraint);
+        verticalLayout->setContentsMargins(0, 20, 9, 0);
+        horizontalLayout = new QHBoxLayout();
+        horizontalLayout->setSpacing(25);
+        horizontalLayout->setObjectName("horizontalLayout");
+        horizontalLayout->setSizeConstraint(QLayout::SetDefaultConstraint);
+        horizontalLayout->setContentsMargins(-1, 50, -1, 0);
+        label_2 = new QLabel(frame);
+        label_2->setObjectName("label_2");
+        label_2->setStyleSheet(QString::fromUtf8("	color:white;\n"
+"	background:transparent;"));
+
+        horizontalLayout->addWidget(label_2);
+
+        label_3 = new QLabel(frame);
+        label_3->setObjectName("label_3");
+        label_3->setStyleSheet(QString::fromUtf8("\n"
+"	color:white;\n"
+"	background:transparent;\n"
+""));
+
+        horizontalLayout->addWidget(label_3);
+
+        label_5 = new QLabel(frame);
+        label_5->setObjectName("label_5");
+        label_5->setStyleSheet(QString::fromUtf8("\n"
+"	color:white;\n"
+"	background:transparent;\n"
+""));
+
+        horizontalLayout->addWidget(label_5);
+
+
+        verticalLayout->addLayout(horizontalLayout);
+
+
+        gridLayout->addLayout(verticalLayout, 2, 1, 1, 1);
+
+        horizontalLayout_7 = new QHBoxLayout();
+        horizontalLayout_7->setObjectName("horizontalLayout_7");
+        label = new QLabel(frame);
+        label->setObjectName("label");
+        QSizePolicy sizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+        sizePolicy.setHorizontalStretch(0);
+        sizePolicy.setVerticalStretch(0);
+        sizePolicy.setHeightForWidth(label->sizePolicy().hasHeightForWidth());
+        label->setSizePolicy(sizePolicy);
+        label->setMinimumSize(QSize(0, 0));
+        label->setMaximumSize(QSize(16777215, 16777215));
+        label->setFocusPolicy(Qt::NoFocus);
+        label->setStyleSheet(QString::fromUtf8("font: 800 18pt \"Cantarell\";\n"
+"color:white;\n"
+"background:transparent;"));
+        label->setAlignment(Qt::AlignCenter);
+
+        horizontalLayout_7->addWidget(label);
+
+
+        gridLayout->addLayout(horizontalLayout_7, 0, 1, 1, 1);
+
+        horizontalLayout_4 = new QHBoxLayout();
+        horizontalLayout_4->setObjectName("horizontalLayout_4");
+        registerDataButton = new QPushButton(frame);
+        registerDataButton->setObjectName("registerDataButton");
+        registerDataButton->setMinimumSize(QSize(400, 40));
+        registerDataButton->setMaximumSize(QSize(400, 40));
+        registerDataButton->setStyleSheet(QString::fromUtf8("QPushButton\n"
+"{\n"
+"	background:red;\n"
+"	border-radius: 60px;\n"
+"}\n"
+"QPushButton\n"
+"{\n"
+"color:white;\n"
+"border-radius:15px;\n"
+"font: 800 14pt\n"
+"}\n"
+"QPushButton:hover\n"
+"{\n"
+"color:#333;\n"
+"border-radius:15px;\n"
+"background: #49ebff;\n"
+"}"));
+
+        horizontalLayout_4->addWidget(registerDataButton);
+
+
+        gridLayout->addLayout(horizontalLayout_4, 24, 1, 1, 1);
+
+
+        verticalLayout_3->addLayout(gridLayout);
+
+
+        verticalLayout_2->addWidget(frame);
+
 
         retranslateUi(testWithCostumSetting);
 
@@ -86,8 +234,17 @@ public:
     void retranslateUi(QWidget *testWithCostumSetting)
     {
         testWithCostumSetting->setWindowTitle(QCoreApplication::translate("testWithCostumSetting", "Form", nullptr));
-        pushButton->setText(QCoreApplication::translate("testWithCostumSetting", "Register data", nullptr));
-        lineEdit_4->setPlaceholderText(QString());
+        hiddenLineEdit->setInputMask(QString());
+        hiddenLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num Hidden", nullptr));
+        learnRatLineEdit->setText(QString());
+        learnRatLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "Learning rate", nullptr));
+        numTestLineEidit->setText(QString());
+        numTestLineEidit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num tests", nullptr));
+        label_2->setText(QCoreApplication::translate("testWithCostumSetting", "num Hidden", nullptr));
+        label_3->setText(QCoreApplication::translate("testWithCostumSetting", "Learning rate", nullptr));
+        label_5->setText(QCoreApplication::translate("testWithCostumSetting", "num tests", nullptr));
+        label->setText(QCoreApplication::translate("testWithCostumSetting", "Custom data", nullptr));
+        registerDataButton->setText(QCoreApplication::translate("testWithCostumSetting", "Register data", nullptr));
     } // retranslateUi
 
 };
