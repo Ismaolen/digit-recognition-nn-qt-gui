@@ -47,7 +47,7 @@ public:
     {
         if (testWithCostumSetting->objectName().isEmpty())
             testWithCostumSetting->setObjectName("testWithCostumSetting");
-        testWithCostumSetting->resize(1145, 605);
+        testWithCostumSetting->resize(1240, 653);
         testWithCostumSetting->setStyleSheet(QString::fromUtf8(""));
         verticalLayout_2 = new QVBoxLayout(testWithCostumSetting);
         verticalLayout_2->setObjectName("verticalLayout_2");
@@ -55,14 +55,12 @@ public:
         frame->setObjectName("frame");
         frame->setMinimumSize(QSize(80, 80));
         frame->setMaximumSize(QSize(16777215, 16777215));
-        frame->setStyleSheet(QString::fromUtf8("*{\n"
-"	font-family: century gothic;\n"
-"	font-size:24px;\n"
-"}\n"
-"QFrame{	\n"
+        frame->setStyleSheet(QString::fromUtf8("QFrame{	\n"
 "background:rgba(0,0,0,0.8);\n"
-"	border-radius:15px;\n"
+"border-radius:15px;\n"
 "}\n"
+"\n"
+"\n"
 "\n"
 "\n"
 "\n"
@@ -70,8 +68,8 @@ public:
 "\n"
 "\n"
 ""));
-        frame->setFrameShape(QFrame::StyledPanel);
-        frame->setFrameShadow(QFrame::Raised);
+        frame->setFrameShape(QFrame::NoFrame);
+        frame->setFrameShadow(QFrame::Plain);
         verticalLayout_3 = new QVBoxLayout(frame);
         verticalLayout_3->setObjectName("verticalLayout_3");
         gridLayout = new QGridLayout();
@@ -92,6 +90,7 @@ public:
 "	border:none;\n"
 "color:white;\n"
 "	border-bottom:1px solid #717072;\n"
+"font-size:24px;\n"
 "}"));
         hiddenLineEdit->setText(QString::fromUtf8(""));
         hiddenLineEdit->setCursorPosition(0);
@@ -108,6 +107,7 @@ public:
 "	border:none;\n"
 "	color:white;\n"
 "	border-bottom:1px solid #717072;\n"
+"font-size:24px;\n"
 "}"));
 
         horizontalLayout_2->addWidget(learnRatLineEdit);
@@ -120,6 +120,7 @@ public:
 "	border:none;\n"
 "color:white;\n"
 "	border-bottom:1px solid #717072;\n"
+"font-size:24px;\n"
 "}"));
 
         horizontalLayout_2->addWidget(numTestLineEidit);
@@ -140,7 +141,8 @@ public:
         label_2 = new QLabel(frame);
         label_2->setObjectName("label_2");
         label_2->setStyleSheet(QString::fromUtf8("	color:white;\n"
-"	background:transparent;"));
+"	background:transparent;\n"
+"font-size:24px;"));
 
         horizontalLayout->addWidget(label_2);
 
@@ -149,7 +151,7 @@ public:
         label_3->setStyleSheet(QString::fromUtf8("\n"
 "	color:white;\n"
 "	background:transparent;\n"
-""));
+"font-size:24px;"));
 
         horizontalLayout->addWidget(label_3);
 
@@ -158,7 +160,7 @@ public:
         label_5->setStyleSheet(QString::fromUtf8("\n"
 "	color:white;\n"
 "	background:transparent;\n"
-""));
+"font-size:24px;"));
 
         horizontalLayout->addWidget(label_5);
 
@@ -212,7 +214,8 @@ public:
 "color:#333;\n"
 "border-radius:15px;\n"
 "background: #49ebff;\n"
-"}"));
+"}\n"
+""));
 
         horizontalLayout_4->addWidget(registerDataButton);
 
@@ -235,11 +238,11 @@ public:
     {
         testWithCostumSetting->setWindowTitle(QCoreApplication::translate("testWithCostumSetting", "Form", nullptr));
         hiddenLineEdit->setInputMask(QString());
-        hiddenLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num Hidden", nullptr));
+        hiddenLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num Hidden (1 ..... 100)", nullptr));
         learnRatLineEdit->setText(QString());
-        learnRatLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "Learning rate", nullptr));
+        learnRatLineEdit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "Learning rate (0.0 ..... 9.9)", nullptr));
         numTestLineEidit->setText(QString());
-        numTestLineEidit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num tests", nullptr));
+        numTestLineEidit->setPlaceholderText(QCoreApplication::translate("testWithCostumSetting", "num tests (1000 ..... 60000)", nullptr));
         label_2->setText(QCoreApplication::translate("testWithCostumSetting", "num Hidden", nullptr));
         label_3->setText(QCoreApplication::translate("testWithCostumSetting", "Learning rate", nullptr));
         label_5->setText(QCoreApplication::translate("testWithCostumSetting", "num tests", nullptr));

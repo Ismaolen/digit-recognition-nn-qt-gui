@@ -27,6 +27,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     progress = new ProgressLoading(this);
     progress->setVisible(false);
+    ui->centralwidget->setVisible(true);
+    this->show();
 }
 
 MainWindow::~MainWindow()
@@ -60,9 +62,15 @@ void MainWindow::on_startCostumTestData_clicked()
     float learningRate = 0.0f;
     ui->centralwidget->setVisible(false);
     costum = new testWithCostumSetting(hiddenNum, testNum, learningRate, this);
-    setCentralWidget(costum);
+    //setCentralWidget(costum);
     costum->show();
+    qDebug() << hiddenNum;
+    if(hiddenNum !=0 && testNum !=0 && learningRate !=0){
 
+    testResult = new DisplayTestResult(this, progress, 2, hiddenNum, learningRate, testNum);   // Creat QWidget for Drawing on MainWindow
+    setCentralWidget(testResult);           // to draw QWidget on all MainWindow
+    testResult->show();                         // draw QWidget on Drawing on Mainwindow
+}
 }
 
 

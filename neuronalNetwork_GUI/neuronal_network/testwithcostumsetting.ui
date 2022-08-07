@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1145</width>
-    <height>605</height>
+    <width>1240</width>
+    <height>653</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -32,14 +32,12 @@
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">*{
-	font-family: century gothic;
-	font-size:24px;
-}
-QFrame{	
+      <string notr="true">QFrame{	
 background:rgba(0,0,0,0.8);
-	border-radius:15px;
+border-radius:15px;
 }
+
+
 
 
 
@@ -49,10 +47,10 @@ background:rgba(0,0,0,0.8);
 </string>
      </property>
      <property name="frameShape">
-      <enum>QFrame::StyledPanel</enum>
+      <enum>QFrame::NoFrame</enum>
      </property>
      <property name="frameShadow">
-      <enum>QFrame::Raised</enum>
+      <enum>QFrame::Plain</enum>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_3">
       <item>
@@ -104,6 +102,7 @@ background:rgba(0,0,0,0.8);
 	border:none;
 color:white;
 	border-bottom:1px solid #717072;
+font-size:24px;
 }</string>
             </property>
             <property name="inputMask">
@@ -116,7 +115,7 @@ color:white;
              <number>0</number>
             </property>
             <property name="placeholderText">
-             <string>num Hidden</string>
+             <string>num Hidden (1 ..... 100)</string>
             </property>
             <property name="cursorMoveStyle">
              <enum>Qt::VisualMoveStyle</enum>
@@ -135,13 +134,14 @@ color:white;
 	border:none;
 	color:white;
 	border-bottom:1px solid #717072;
+font-size:24px;
 }</string>
             </property>
             <property name="text">
              <string/>
             </property>
             <property name="placeholderText">
-             <string>Learning rate</string>
+             <string>Learning rate (0.0 ..... 9.9)</string>
             </property>
            </widget>
           </item>
@@ -154,13 +154,14 @@ color:white;
 	border:none;
 color:white;
 	border-bottom:1px solid #717072;
+font-size:24px;
 }</string>
             </property>
             <property name="text">
              <string/>
             </property>
             <property name="placeholderText">
-             <string>num tests</string>
+             <string>num tests (1000 ..... 60000)</string>
             </property>
            </widget>
           </item>
@@ -204,7 +205,8 @@ color:white;
              <widget class="QLabel" name="label_2">
               <property name="styleSheet">
                <string notr="true">	color:white;
-	background:transparent;</string>
+	background:transparent;
+font-size:24px;</string>
               </property>
               <property name="text">
                <string>num Hidden</string>
@@ -217,7 +219,7 @@ color:white;
                <string notr="true">
 	color:white;
 	background:transparent;
-</string>
+font-size:24px;</string>
               </property>
               <property name="text">
                <string>Learning rate</string>
@@ -230,7 +232,7 @@ color:white;
                <string notr="true">
 	color:white;
 	background:transparent;
-</string>
+font-size:24px;</string>
               </property>
               <property name="text">
                <string>num tests</string>
@@ -314,7 +316,8 @@ QPushButton:hover
 color:#333;
 border-radius:15px;
 background: #49ebff;
-}</string>
+}
+</string>
             </property>
             <property name="text">
              <string>Register data</string>

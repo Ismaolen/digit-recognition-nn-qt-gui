@@ -20,9 +20,9 @@ private slots:
     void on_registerDataButton_clicked();
 private:
     Ui::testWithCostumSetting *ui;
-    int hiddenNum;
-    int testNum;
-    float learningRate;
+    int &hiddenNum;
+    int &testNum;
+    float &learningRate;
 };
 
 #endif // TESTWITHCOSTUMSETTING_H
