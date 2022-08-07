@@ -18,9 +18,9 @@ void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &t
     /// Das label Datei beinhaltet die richtigen Antworten und diese dient den Vergleich der Ergebnise des
     /// neuronalen netzes und die richtigen Ergebnissen
 
-    Reader file1("/home/husen/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_images_idx3_ubyte"),
-           file2("/home/husen/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_labels_idx1_ubyte"),
-           file3("/home/husen/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/t10k_images_idx3_ubyte"),
+    Reader file1("/home/husne/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_images_idx3_ubyte"),
+           file2("/home/husen/Desktop/ziffererkennung_husne_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/train_labels_idx1_ubyte"),
+           file3("/home/husne/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/t10k_images_idx3_ubyte"),
            file4("/home/husen/Desktop/ziffererkennung_husen_2022_ss/neuronalNetwork_GUI/neuronal_network/Minist_Data/t10k_labels_idx1_ubyte");
     images = file1;
     labels = file2;
@@ -173,7 +173,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
 
     if(timeOrTest == 1) {
         string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
-        string filePfad = "/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+        string filePfad = "/home/husen/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_husen_2022_ss/graph_Laufzeit/";
         switch (whichfile) {
             case 1:
                 filePfad += whichfilename[0];
