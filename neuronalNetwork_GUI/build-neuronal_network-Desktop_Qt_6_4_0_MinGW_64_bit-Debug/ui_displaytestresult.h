@@ -25,14 +25,14 @@ class Ui_DisplayTestResult
 public:
     QVBoxLayout *verticalLayout;
     QGridLayout *gridLayout;
-    QPushButton *setNextNum;
     QVBoxLayout *verticalLayout_7;
     QLabel *machinAnswerLabel;
     QLabel *accumersyLabel;
-    QLabel *drawNextdigit;
-    QVBoxLayout *verticalLayout_8;
     QVBoxLayout *verticalLayout_9;
     QProgressBar *answerprozentProgressbar;
+    QPushButton *setNextNum;
+    QVBoxLayout *verticalLayout_8;
+    QLabel *drawNextdigit;
 
     void setupUi(QWidget *DisplayTestResult)
     {
@@ -50,45 +50,6 @@ public:
         gridLayout->setHorizontalSpacing(39);
         gridLayout->setVerticalSpacing(6);
         gridLayout->setContentsMargins(33, 48, 60, 74);
-        setNextNum = new QPushButton(DisplayTestResult);
-        setNextNum->setObjectName("setNextNum");
-        setNextNum->setMinimumSize(QSize(50, 50));
-        setNextNum->setStyleSheet(QString::fromUtf8("QPushButton{\n"
-"    font-family: \"Segoe UI\";\n"
-"    font-size: 12pt;\n"
-"    border: 1px solid;\n"
-"  border-color: #43093D;\n"
-"    border-radius: 12px; \n"
-"    padding-right: 12px; \n"
-"    padding-left: 10px;\n"
-"    padding-top: 5px;\n"
-"    padding-bottom: 5px;\n"
-"    background: rgb(76, 55, 158);\n"
-"    color: white;\n"
-"    font: bold;\n"
-"    width: 64px;\n"
-"\n"
-"}\n"
-"QPushButton:hover {\n"
-"    border: 1px solid;\n"
-"    border-radius: 12px;\n"
-"  background: rgb(52, 113, 173);\n"
-"}\n"
-"QPushButton:focus {\n"
-"    border: 2px solid;\n"
-"    border-color: #43093D;\n"
-"}\n"
-"QPushButton:pressed{\n"
-"    background: rgb(52, 113, 173);\n"
-"}\n"
-"QPushButton:disabled {\n"
-"    color: #800080;\n"
-"    border-color: #800080;\n"
-"    background: #800080;\n"
-"}"));
-
-        gridLayout->addWidget(setNextNum, 26, 0, 1, 1);
-
         verticalLayout_7 = new QVBoxLayout();
         verticalLayout_7->setObjectName("verticalLayout_7");
         verticalLayout_7->setContentsMargins(-1, -1, -1, 10);
@@ -135,28 +96,6 @@ public:
 
         gridLayout->addLayout(verticalLayout_7, 21, 2, 1, 1);
 
-        drawNextdigit = new QLabel(DisplayTestResult);
-        drawNextdigit->setObjectName("drawNextdigit");
-        drawNextdigit->setMinimumSize(QSize(300, 400));
-        drawNextdigit->setMaximumSize(QSize(300, 400));
-        QFont font;
-        font.setFamilies({QString::fromUtf8("Cantarell")});
-        font.setPointSize(11);
-        font.setBold(false);
-        font.setItalic(false);
-        drawNextdigit->setFont(font);
-        drawNextdigit->setStyleSheet(QString::fromUtf8("color:white;\n"
-"background: black;\n"
-"border-radius:18px;\n"
-"font: 11pt \"Cantarell\";"));
-
-        gridLayout->addWidget(drawNextdigit, 21, 0, 1, 1, Qt::AlignVCenter);
-
-        verticalLayout_8 = new QVBoxLayout();
-        verticalLayout_8->setObjectName("verticalLayout_8");
-
-        gridLayout->addLayout(verticalLayout_8, 20, 3, 1, 1);
-
         verticalLayout_9 = new QVBoxLayout();
         verticalLayout_9->setObjectName("verticalLayout_9");
         verticalLayout_9->setContentsMargins(-1, -1, -1, 12);
@@ -182,6 +121,67 @@ public:
 
         gridLayout->addLayout(verticalLayout_9, 21, 3, 1, 1);
 
+        setNextNum = new QPushButton(DisplayTestResult);
+        setNextNum->setObjectName("setNextNum");
+        setNextNum->setMinimumSize(QSize(50, 50));
+        setNextNum->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"    font-family: \"Segoe UI\";\n"
+"    font-size: 12pt;\n"
+"    border: 1px solid;\n"
+"  border-color: #43093D;\n"
+"    border-radius: 12px; \n"
+"    padding-right: 12px; \n"
+"    padding-left: 10px;\n"
+"    padding-top: 5px;\n"
+"    padding-bottom: 5px;\n"
+"    background: rgb(76, 55, 158);\n"
+"    color: white;\n"
+"    font: bold;\n"
+"    width: 64px;\n"
+"\n"
+"}\n"
+"QPushButton:hover {\n"
+"    border: 1px solid;\n"
+"    border-radius: 12px;\n"
+"  background: rgb(52, 113, 173);\n"
+"}\n"
+"QPushButton:focus {\n"
+"    border: 2px solid;\n"
+"    border-color: #43093D;\n"
+"}\n"
+"QPushButton:pressed{\n"
+"    background: rgb(52, 113, 173);\n"
+"}\n"
+"QPushButton:disabled {\n"
+"    color: #800080;\n"
+"    border-color: #800080;\n"
+"    background: #800080;\n"
+"}"));
+
+        gridLayout->addWidget(setNextNum, 26, 0, 1, 1);
+
+        verticalLayout_8 = new QVBoxLayout();
+        verticalLayout_8->setObjectName("verticalLayout_8");
+
+        gridLayout->addLayout(verticalLayout_8, 20, 3, 1, 1);
+
+        drawNextdigit = new QLabel(DisplayTestResult);
+        drawNextdigit->setObjectName("drawNextdigit");
+        drawNextdigit->setMinimumSize(QSize(300, 400));
+        drawNextdigit->setMaximumSize(QSize(300, 400));
+        QFont font;
+        font.setFamilies({QString::fromUtf8("Cantarell")});
+        font.setPointSize(11);
+        font.setBold(false);
+        font.setItalic(false);
+        drawNextdigit->setFont(font);
+        drawNextdigit->setStyleSheet(QString::fromUtf8("color:white;\n"
+"background: black;\n"
+"border-radius:18px;\n"
+"font: 11pt \"Cantarell\";"));
+
+        gridLayout->addWidget(drawNextdigit, 21, 0, 1, 1, Qt::AlignVCenter);
+
 
         verticalLayout->addLayout(gridLayout);
 
@@ -194,7 +194,6 @@ public:
     void retranslateUi(QWidget *DisplayTestResult)
     {
         DisplayTestResult->setWindowTitle(QCoreApplication::translate("DisplayTestResult", "Form", nullptr));
-        setNextNum->setText(QCoreApplication::translate("DisplayTestResult", "Start show", nullptr));
 #if QT_CONFIG(statustip)
         machinAnswerLabel->setStatusTip(QString());
 #endif // QT_CONFIG(statustip)
@@ -206,6 +205,7 @@ public:
 #endif // QT_CONFIG(accessibility)
         machinAnswerLabel->setText(QCoreApplication::translate("DisplayTestResult", "Machine Answer", nullptr));
         accumersyLabel->setText(QCoreApplication::translate("DisplayTestResult", "Accumulated Accuracy", nullptr));
+        setNextNum->setText(QCoreApplication::translate("DisplayTestResult", "Start show", nullptr));
         drawNextdigit->setText(QString());
     } // retranslateUi
 

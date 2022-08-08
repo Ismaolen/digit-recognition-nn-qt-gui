@@ -7,7 +7,7 @@
 *****************************************************************************/
 
 static const unsigned char qt_resource_data[] = {
-  // /home/husne/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/images/neuronalNetwork.png
+  // /home/husen/Desktop/ziffererkennung_ismail_2022_ss/neuronalNetwork_GUI/neuronal_network/images/neuronalNetwork.png
   0x0,0x0,0xbf,0x6b,
   0xff,
   0xd8,0xff,0xe0,0x0,0x10,0x4a,0x46,0x49,0x46,0x0,0x1,0x1,0x0,0x0,0x1,0x0,

@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include <iostream>
 #include "Network.h"
+using namespace std;
 /// \brief Implementierung eines Konstruktors. Diese Initiliziert die Membervariablen
 /// über die Initilizierungsliste und setzt den Size für Membervectoren
 /// \param lyrCount: diese ist die Anzahl der Layer
@@ -11,8 +12,8 @@
 /// Bilder die ausgegeben werden und geprüft werden um was für ein Ziffern in dem Bild es sich handelt.
 
 Network::Network(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount):
-        lyrCount(lyrCount), inLyrCount(inLyrCount),
-        hiddensCount(hiddenCount), outLyrCount(outLyrCount) {
+    inLyrCount(inLyrCount), lyrCount(lyrCount),
+    outLyrCount(outLyrCount), hiddensCount(hiddenCount) {
     // Fehler Behandlung
     try {
         if (lyrCount < 2 || inLyrCount < 1 || hiddensCount < 0 || outLyrCount < 1) {
@@ -60,51 +61,7 @@ Network::~Network() {
 void Network::setInputValue(float input_value, int index){
     lyrList[0]->a[index] = input_value;
 }
-/// \brief Durch diese Funktion wird die Pixels die in den a vector des lyrCount[0]
-/// in den nächste a des lyrCount[1] nun wird ein Transport Vector benötigt und in
-/// dem fall wird z benötigt\n
-/// also wir führen folgende Operation durch:\n\n
-///  z[ein Position] += (Pixsel die In den vorherigen LayerList in den Vector a gespeichert sind)* zufällige float Zahlen die in den Vector W gepeichert sind.\n\n
-/// 1. Beispiel: z[0] = (erste Pixel * erste zufällige zahl) + (zweite Pixel * zweite zufällige zahl) ....\n
-/// 2. Damit bilden wir die Summe aus Skalar Produkte.\n
-/// 3. z[0] = ∑ i_pixel * i_zufällige_float_Zahl wobei untere Grenze n = 0 und obere Grenze ist in diesem Fall 784\n
-/// 4. a[i] = 1 / ( 1+ e^( (∑ pixel[i] * i_zufällige_float_Zahl)+ zufällige Zahl) )
-/*
-void Network::think() {
-    float z;
-//#pragma omp parallel for
-    for(int i = 1; i < lyrCount; i++){
-        Layer const *vorherige_schicht = lyrList[i - 1];  // speichern das vorherige Schicht in ein Pointer
-        /// übergeben die Werte das m_aktivierug das vorherige Schicht in den nächste Schicht als Summe von Skale Produkt wie oben beschrieben
-        /// Inferenz implemntierung der Aktivierungsfunktion
-        ///
-        /// \brief Durch diese Funktion speichern wir die Summe des Skalar Produkt in den m_transport Vector und dann übergeben diese an den a Vector weiter \n
-/// Beispiel: z[0] = (erste Pixel * erste zufällige zahl) + (zweite Pixel * zweite zufällige zahl) ....\n
-/// z[0] = ∑ i_pixel * i_zufällige_float_Zahl wobei untere Grenze n = 0 und obere Grenze ist in diesem Fall 784\n
-/// a[i] = 1/1+e^z[0]\n
-/// \param vorherige_schicht beinhaltet die Information des vorherigen Schichtes und wird in zu den nächsten Schicht übergeben
-///inferenz
-/// https://medium.com/the-theory-of-everything/understanding-activation-functions-in-neural-networks-9491262884e0
-/// Y =  1 / (1 +  e^-(∑ ((weight * input) + bias)) ) = sigmod(W * Xi)
 
-//#pragma omp parallel for
-        for(int j = 0; j < lyrList[i]->neuronCount; j++) {
-//#pragma omp simd
-            lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
-            for (int k = 0; k < lyrList[i]->WCount; k++) {
-                ///z[i] = ∑ pixel[i] * i_zufällige_float_Zahl wobei untere Grenze n = 0 und obere Grenze ist in diesem Fall
-//#pragma omp simd
-                lyrList[i]->z[j] += vorherige_schicht->a[k] * lyrList[i]->W[j][k]; /// skalar Produkt
-            }
-//#pragma omp simd
-            lyrList[i]->z[j] += lyrList[i]->bias[j]; /// z[i] + zufällige Zahl
-            /// a[i] = 1 / ( 1+ e^( (∑ pixel[i] * i_zufällige_float_Zahl)+ zufällige Zahl) )
-//#pragma omp simd
-            lyrList[i]->a[j] = sigmod(lyrList[i]->z[j]);
-        }
-    }
-}
-*/
 void Network::findRightAnswerAndCost(int correctAnswera) {
     cost = 0.0f;
     int max = 0;
@@ -144,78 +101,7 @@ void Network::findRightAnswerAndCost(int correctAnswera) {
         answer = max;
     }
 }
-/*
-void Network::learn(float learnRate, int batchSize) {
-    //Calculate Output Layer b2
-    /// https://www.youtube.com/watch?v=fNa2wjVUHq4
 
-    /// weiter speziefisch dE / dWi = ∑ (y - sigmod(W * X))* -sigmod(W * Xi)*(1-sigmod(W Xi))*Xi
-    // y gewünschte Ausgabe
-    // w ist die weight
-    // x ist die Input
-    /// Lernregel: Wneu = Walt + n * (y - o) . Xn
-    // Xn Eingaben
-    // y gewünschte Ausgabe
-    // o tatsächliche Ausgabe
-    // n Lernrate
-    // W Gewicht das geändert bzw angepasst wird.
-    /// ----------> Wneu = Walt + n * (dE / dWi)
-    /// ----------> Wneu = Walt + n * ∑ (y - sigmod(W * X))* (-sigmod(W * Xi))*(1-sigmod(W Xi))*Xi
-    /// ----------> Wneu = Walt + n
-    /// https://www.youtube.com/watch?v=oT1qdYMzgzY&list=PLNmsVeXQZj7p-BX9gVfz24TFGyy44wM_a&index=5
-    /// https://towardsdatascience.com/understanding-backpropagation-algorithm-7bb3aa2f95fd
-    /// in diese Funktion wird nur diese Schritt durchgeführt n * ∑ (y - sigmod(W * X))* (-sigmod(W * Xi))*(1-sigmod(W Xi))*Xi
-    /// bei applyLearned() führen wir die Anpassung Wneu = Walt + n * - ∑ (y - sigmod(W * X))* (sigmod(W * Xi))*(1-sigmod(W Xi))*Xi
-    ///                                             Wneu = Walt + n * - ∑ (y - correctAnswer)* sigmod(W * Xi)*(1-sigmod(W Xi))*Xi
-    /// Ausführliche Erklärung https://page.mi.fu-berlin.de/rojas/neural/chapter/K7.pdf
-//#pragma omp parallel for
-//#pragma omp for simd
-//#pragma omp for simd
-    for(int i = 0; i < outLyrCount; i++) {
-        // wir multiplizieren W mit X nicht weil wir diese schon bei inferenz gemacht haben und diese ist in den Vector Z gespeichert also Z[i] = W * X[i]
-        ///                                         //dCdA=(gewünschte Ausgabe - tatsichliche Antwort) * sigmod(W * Xi) * (1 - sigmod(W * Xi)) = (y - correctAnswer)* sigmod(W * Xi)*(1-sigmod(W Xi))
-        float x = lyrList[lyrCount - 1]->z[i];
-        lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
-
-//#pragma omp simd
-        for (int k = 0; k < hiddensCount; k++) {
-            /// - n* ∑ * dCdA(innere Schicht W[j][k]) * Xi
-//#pragma omp simd
-            lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
-        }                                               /// - n* ∑ * dCdA(äußere Schicht W[j])
-//#pragma omp simd
-        lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
-
-    }
-
-
-    //Calculate Hidden Layers
-//#pragma omp parallel for
-    for (int i = (lyrCount - 2); i > 0; i--) {
-        for (int j = 0; j < lyrList[i]->neuronCount; j++) {
-//#pragma omp simd
-            lyrList[i]->dEdA[j] = 0.0f;
-
-            for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
-                /// wir nehemen die Ableitung dCdA aus der letzten Schicht(Output layers) und backen diese in den vorletzten Schicht und soweiter
-                /// dCdA_vorletzte_Schicht += W[k][j]_letzte_Schciht * dCdA.leztze_Schicht * sigmod((W * Xi)vorletzte Schicht) * (1 - sigmod(W * Xi)(vorleztze Schicht))
-//#pragma omp simd
-                float  x = lyrList[i]->z[j];
-                lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
-            }
-
-            for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
-                //- n* ∑ * dCdA(äußere Schicht W[j])
-//#pragma omp simd
-                lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
-            }                   // - n* ∑ * dCdA(äußere Schicht W[j])
-//#pragma omp simd
-            lyrList[i]->dEdB[j] += -(learnRate / (float)batchSize) * lyrList[i - 1]->dEdA[j];
-        }
-    }
-
-}
- */
 float Network::sigmod(float x) {
     return (1 /(1 + exp(-x)));
 }
@@ -244,31 +130,7 @@ void Network::applyLearned()
         }
     }
 }
-/*
-Network &Network::operator=(const Network &other) {
 
-
-    if (this == &other) {
-        return *this;
-    }
-    lyrCount = other.lyrCount;
-    inLyrCount = other.inLyrCount;
-    hiddensCount = other.hiddensCount;
-    outLyrCount = other.outLyrCount;
-    correctAnswer.resize(outLyrCount);
-    lyrList.resize(lyrCount);
-    lyrList[0] = new Layer(inLyrCount, 0);
-    lyrList[1] = new Layer(hiddensCount, inLyrCount);
-    for (int i = 1; i < (lyrCount - 2); i++) {
-        /// Jetzt werden die hiddens definiert in den Mittleren Feld des Verctors layers list
-        lyrList[i + 1] = new Layer(hiddensCount, hiddensCount);
-    }
-    /// Der letzte Element in den list beinhaltet die Output Layers und somit ist das Nezt aufgebaut
-    lyrList[lyrCount - 1] = new Layer(outLyrCount, hiddensCount);
-    return *this;
-
-}
- */
 
 simd::simd(int lyrCount, int inLyrCount, int hiddenCount, int outLyrCount) : Network(lyrCount, inLyrCount, hiddenCount,
                                                                                      outLyrCount) {
@@ -333,7 +195,7 @@ void simd::learn(float learnRate, int batchSize) {
     for(int i = 0; i < outLyrCount; i++) {
         float x = lyrList[lyrCount - 1]->z[i];
         lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
-#pragma omg for simd
+
         for (int k = 0; k < hiddensCount; k++) {
             lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
         }
@@ -342,13 +204,13 @@ void simd::learn(float learnRate, int batchSize) {
     for (int i = (lyrCount - 2); i > 0; i--) {
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->dEdA[j] = 0.0f;
-#pragma omg for simd
+
             for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
 
                 float  x = lyrList[i]->z[j];
                 lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
             }
-#pragma omg for simd
+
             for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
                 lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
             }
@@ -364,7 +226,7 @@ void simd::think() {
 
         for(int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
-#pragma omg for simd
+
             for (int k = 0; k < lyrList[i]->WCount; k++) {
                 lyrList[i]->z[j] += vorherige_schicht->a[k] * lyrList[i]->W[j][k];
             }
@@ -376,16 +238,9 @@ void simd::think() {
 
 
 
-
-
-
-
-
-
-
 void parallel::learn(float learnRate, int batchSize) {
 
-#pragma omp parallel for
+
         for (int i = 0; i < outLyrCount; i++) {
             float x = lyrList[lyrCount - 1]->z[i];
             lyrList[lyrCount - 1]->dEdA[i] =
@@ -400,7 +255,7 @@ void parallel::learn(float learnRate, int batchSize) {
         }
 
     for (int i = (lyrCount - 2); i > 0; i--) {
-#pragma omp parallel for
+
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->dEdA[j] = 0.0f;
 
@@ -424,7 +279,7 @@ void parallel::think() {
 
     for(int i = 1; i < lyrCount; i++){
         Layer const *vorherige_schicht = lyrList[i - 1];
-#pragma omp parallel for
+
         for(int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
             for (int k = 0; k < lyrList[i]->WCount; k++) {
@@ -437,27 +292,26 @@ void parallel::think() {
 }
 
 void parallelandsimd::learn(float learnRate, int batchSize) {
-#pragma omp parallel for
+
     for(int i = 0; i < outLyrCount; i++) {
         float x = lyrList[lyrCount - 1]->z[i];
         lyrList[lyrCount - 1]->dEdA[i] = (lyrList[lyrCount - 1]->a[i] - correctAnswer[i]) * sigmod(x) * dSigmoddX(x);
-#pragma omg for simd
+
         for (int k = 0; k < hiddensCount; k++) {
             lyrList[lyrCount - 1]->dEdW[i][k] += -(learnRate / (float) batchSize) * lyrList[lyrCount - 1]->dEdA[i] * lyrList[lyrCount - 2]->a[k];
         }
         lyrList[lyrCount - 1]->dEdB[i] += -(learnRate / (float)batchSize) * lyrList[lyrCount - 1]->dEdA[i];
     }
     for (int i = (lyrCount - 2); i > 0; i--) {
-#pragma omp parallel for
+
         for (int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->dEdA[j] = 0.0f;
-#pragma omg for simd
+
             for (int k = 0; k < lyrList[i + 1]->neuronCount; k++) {
 
                 float  x = lyrList[i]->z[j];
                 lyrList[i]->dEdA[j] += lyrList[i + 1]->W[k][j] * lyrList[i + 1]->dEdA[k] * sigmod(x) * dSigmoddX(x);
             }
-#pragma omg for simd
             for (int k = 0; k < lyrList[i - 1]->neuronCount; k++) {
                 lyrList[i]->dEdW[j][k] += -(learnRate / (float)batchSize) * lyrList[i]->dEdA[j] * lyrList[i - 1]->a[k];
             }
@@ -469,10 +323,8 @@ void parallelandsimd::think() {
 
     for(int i = 1; i < lyrCount; i++){
         Layer const *vorherige_schicht = lyrList[i - 1];
-#pragma omp parallel for
         for(int j = 0; j < lyrList[i]->neuronCount; j++) {
             lyrList[i]->z[j] = 0.0f; // inizielizieren den Vector mit 0
-#pragma omg for simd
             for (int k = 0; k < lyrList[i]->WCount; k++) {
                 lyrList[i]->z[j] += vorherige_schicht->a[k] * lyrList[i]->W[j][k];
             }

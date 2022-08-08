@@ -5,12 +5,14 @@
 #include <QDebug>
 #include <QDoubleValidator>
 #include <QIntValidator>
-testWithCostumSetting::testWithCostumSetting(int &hiddenNum,int &testNum,
-                                             float &learningRate, QWidget *parent) :
-    QWidget(parent), ui(new Ui::testWithCostumSetting), hiddenNum(hiddenNum), testNum(testNum),
-    learningRate(learningRate)
+testWithCostumSetting::testWithCostumSetting(QWidget *parent) :
+    QWidget(parent), ui(new Ui::testWithCostumSetting)
 {
     ui->setupUi(this);
+
+    progress = new ProgressLoading(this);
+    progress->setVisible(false);
+
 
 
     ui->learnRatLineEdit->setClearButtonEnabled(true);
@@ -68,7 +70,9 @@ void testWithCostumSetting::on_registerDataButton_clicked()
         ui->learnRatLineEdit->clear();
     }
     else{
-        this->close();
+        ui->frame->setVisible(false);
+        testResult = new DisplayTestResult(this, progress, 2, hiddenNum, learningRate, testNum);   // Creat QWidget for Drawing on MainWindow
+        testResult->show();
 
     }
 

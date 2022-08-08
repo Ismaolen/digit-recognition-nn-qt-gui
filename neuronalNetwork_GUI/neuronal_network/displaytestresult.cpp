@@ -121,11 +121,12 @@ DisplayTestResult::DisplayTestResult(QWidget *parent, ProgressLoading * progress
                 if(i > 83 && (i < 700)){
                 f++;
                     if (testImages.getPixel(m * 784 + i) == 0) {
-                            numoutTest += ".  ";
-
+                        numoutTest += ".  ";
                     }
                     else if (testImages.getPixel(m * 784 + i) != 0) {
-                            numoutTest+= "X ";
+                            //numoutTest+= "X ";
+                            numoutTest+= "<font style='color:#0000FF;'>X </font>";
+
                     }
                     if (f == 28) {
                             f = 0;
@@ -161,7 +162,11 @@ void DisplayTestResult::on_setNextNum_clicked()
 {
     //https://stackoverflow.com/questions/22980644/qt-drawing-pixel-by-pixel-zoomed
     ui->drawNextdigit->setText(outPutNum[numPosition]);
+    ui->drawNextdigit->text().append("\n\nhhhhhhhhhhhhhhhhhhhhhhhhhhhhh");
     //ui->accumersyLabel->setText("Accumulated Accuracy");
+
+
+
     ui->machinAnswerLabel->setText(machinAsnwer[numPosition]);
 
 
