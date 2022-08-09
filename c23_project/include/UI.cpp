@@ -227,3 +227,12 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
     }
 }
 
+Network *UI::wichConstruktor(int construktorNum, int hiddenNum) {
+    switch(construktorNum){
+        case 1: return new sisd(4, 784, hiddenNum, 10);
+        case 2: return new simd(4, 784, hiddenNum, 10);
+        case 3: return new parallel(4, 784, hiddenNum, 10);
+        default: return new parallelandsimd(4, 784, hiddenNum, 10);
+    }
+}
+
