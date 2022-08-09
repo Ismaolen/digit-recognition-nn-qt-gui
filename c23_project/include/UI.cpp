@@ -13,10 +13,10 @@ void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &t
     /// Jedes Bild besteht aus 784 Pixel wobei die Breite und Höhe 28 Pixel beinhaltet. 28 * 28 = 784
     /// Das label Datei beinhaltet die richtigen Antworten und diese dient den Vergleich der Ergebnise des
     /// neuronalen netzes und die richtigen Ergebnissen
-    Reader file1("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/train-images.idx3-ubyte"),
-            file2("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/train-labels.idx1-ubyte"),
-            file3("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/t10k-images.idx3-ubyte"),
-            file4("/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/Minist_datebase/t10k-labels.idx1-ubyte");
+    Reader file1("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/train_images_idx3_ubyte"),
+            file2("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/train_labels_idx1_ubyte"),
+            file3("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/t10k_images_idx3_ubyte"),
+            file4("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/t10k_labels_idx1_ubyte");
     images = file1;
     labels = file2;
     testImages = file3;
@@ -91,7 +91,7 @@ void UI::inputTriningData(int& miniBatchSize, int& numTests, float& learningRate
     std::cout << endl;
 }
 
-void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels, int whichfile, int timeOrtest) {
+void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels, int timeOrtest, int whichfile) {
     float myBatchCost(0.3f);
     float batchAccuracy;
 
@@ -157,10 +157,10 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
 }
 
 
-void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork, int whichfile, int timeOrTest) {
+void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork, int timeOrTest, int whichfile) {
     using namespace std::this_thread;
     using namespace std::chrono;
-    int f = 0;
+
     if(timeOrTest == 2) {
         sleep_until(system_clock::now() + seconds(2));
     }
@@ -168,22 +168,22 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
     float  sumResultProzent = 0.0f;
 
     int correct(0);
-//#pragma omp parallel for
-    //for (int m = 0; m < 10000; m++)
+
     for (int m = 0; m < 10000; m++)
     {
+        int addNewLine = 0;
         for (int i = 0; i < 784; i++) {
             myNetwork.setInputValue(testImages.getPixel(m * 784 + i), i);
             if (timeOrTest == 2) {
-                f++;
+                addNewLine++;
                 if (testImages.getPixel(m * 784 + i) == 0) {
                     cout << ". ";
                 } else if (testImages.getPixel(m * 784 + i) != 0) {
                     cout << "X ";
                 }
-                if (f == 28) {
+                if (addNewLine == 28) {
                     cout << endl;
-                    f = 0;
+                    addNewLine = 0;
                 }
             }
         }

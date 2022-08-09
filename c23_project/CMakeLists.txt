@@ -15,7 +15,7 @@ add_subdirectory(lib/googletest)
 
 
 add_executable(project ${HEADER_FILES} ${GLSOURCES} ${SOURCE_FILES} main.cpp include/Network.cpp include/Network.h include/UI.cpp include/UI.h include/Reader.h include/Reader.cpp include/Layer.h include/Layer.cpp)
-target_compile_options(project PUBLIC -fopenmp -O2)
-target_link_options(project PUBLIC -fopenmp)
+target_compile_options(project PUBLIC -fopenmp -O2 -ffast-math)
+target_link_options(project PUBLIC -fopenmp -ffast-math -O2)
 target_include_directories(project PUBLIC ${GRAPHLIB_DIR})
 target_include_directories(project PUBLIC include)
