@@ -23,7 +23,7 @@ build_neuronalNetwork_UI:
                 - cmake ../c23_project/
                 - make
 test_neuronalNetwork_UI:
-        stage: build
+        stage: test
         tags: [Linux]
         before_script:    
                 - apt-get update && apt-get install -y make gcc g++
