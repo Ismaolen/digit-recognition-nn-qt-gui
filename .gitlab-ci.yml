@@ -17,7 +17,7 @@ build_neuronalNetwork_UI:
                 - sed '218d' UI.cpp
                 - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - cat UI.cpp
-                - cd
+                - cd .. && cd ..
         script:
                 - mkdir build
                 - cd build/
@@ -37,7 +37,7 @@ test_neuronalNetwork_UI:
                 - sed '152 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - sed '218d' UI.cpp
                 - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
-                - cd
+                - cd .. && cd ..
         script:
                 - mkdir test
                 - cd test/
