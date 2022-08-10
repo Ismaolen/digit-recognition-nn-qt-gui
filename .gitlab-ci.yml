@@ -7,19 +7,20 @@ build_neuronalNetwork_UI:
         tags: [Linux]
         before_script:
                 - apt-get update && apt-get install -y make gcc g++ wget
-                - apt-get install build-essential libssl-dev --assume-yes
-                - wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
-                - tar -zxvf cmake-3.20.2.tar.gz
-                - cd cmake-3.20.2
-                - ./bootstrap
-                - make
-                - make install 
-                - cmake --version
-                - cd ..
+                #- apt-get install build-essential libssl-dev --assume-yes
+                #- wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
+                #- tar -zxvf cmake-3.20.2.tar.gz
+                #- cd cmake-3.20.2
+                #- ./bootstrap
+                #- make
+                #- make install 
+                #- cmake --version
+                #- cd ..
         script:
-                - mkdir build
-                - cd build/
-                - cmake ../c23_project/
+                #- mkdir build
+                #- cd build/
+                #- cmake ../c23_project/
+                - cd c23_project/debug/
                 - make
 test_neuronalNetwork_UI:
         stage: test
