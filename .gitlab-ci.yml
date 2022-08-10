@@ -5,7 +5,7 @@ stages:
 build_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
-        before_script 
+        before_script: 
                 - apt-get update && apt-get install -y make gcc g++ wget
                 - apt-get install build-essential libssl-dev --assume-yes
                 - wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
