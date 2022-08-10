@@ -9,7 +9,7 @@ build_neuronalNetwork_UI:
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install make cmake -y
-                - cd /c23_project/include
+                - cd c23_project/include
                 - sed '14d' UI.cpp
                 - sed '13 a string filePfad= "/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
                 - sed '153d' UI.cpp
@@ -17,6 +17,7 @@ build_neuronalNetwork_UI:
                 - sed '218d' UI.cpp
                 - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - cat UI.cpp
+                - cd
         script:
                 - mkdir build
                 - cd build/
@@ -29,13 +30,14 @@ test_neuronalNetwork_UI:
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install make cmake -y
-                - cd /c23_project/include
+                - cd c23_project/include
                 - sed '14d' UI.cpp
                 - sed '13 a string filePfad= "/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
                 - sed '153d' UI.cpp
                 - sed '152 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - sed '218d' UI.cpp
                 - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - cd
         script:
                 - mkdir test
                 - cd test/
