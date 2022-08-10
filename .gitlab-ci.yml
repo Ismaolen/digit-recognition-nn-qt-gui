@@ -1,8 +1,8 @@
-image: gitlab/gitlab-runner:latest
+#image: debian:stretch
+image: debian:Ubuntu 22.04 LTS
 stages: 
         - build
-        - test
-
+        - test        
 build_neuronalNetwork_Cmake:
         stage: build
         tags: [Linux]
