@@ -1,17 +1,56 @@
 image: debian:stretch
 stages: 
         - build
-        - test
-before_script:    
+        - test       
+build_neuronalNetwork_UI:
+        stage: build
+        tags: [Linux]
+        before_script:    
+                - apt-get update && apt-get install -y make gcc g++
+                - apt-get install build-essential --assume-yes
+                - apt-get install make cmake -y
+                - cd /c23_project/include
+                - sed '14d' UI.cpp
+                - sed '13 a string filePfad= "/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
+                - sed '153d' UI.cpp
+                - sed '152 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - sed '218d' UI.cpp
+                - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+        script:
+                - mkdir build
+                - cd build/
+                - cmake ../c23_project/
+                - make
+test_neuronalNetwork_UI:
+        stage: build
+        tags: [Linux]
+        before_script:    
+                - apt-get update && apt-get install -y make gcc g++
+                - apt-get install build-essential --assume-yes
+                - apt-get install make cmake -y
+                - cd /c23_project/include
+                - sed '14d' UI.cpp
+                - sed '13 a string filePfad= "/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
+                - sed '153d' UI.cpp
+                - sed '152 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - sed '218d' UI.cpp
+                - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+        script:
+                - mkdir test
+                - cd test/
+                - cmake ../c23_project/
+                - make
+                - ./project -1             
+build_neuronalNetwork_GUI:
+        stage: build
+        tags: [Linux]
+        before_script:    
                 - apt-get update && apt-get install -y make gcc g++
                 - apt-get install build-essential --assume-yes
                 - apt-get install qtcreator -y
                 - apt-get -y install openjdk-8-jre
                 - apt-get install qt5-default --assume-yes
-                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y        
-build_neuronalNetwork_GUI:
-        stage: build
-        tags: [Linux]
+                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y 
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
                 - qmake neuronal_network.pro
@@ -20,6 +59,13 @@ build_neuronalNetwork_GUI:
 test_neuronalNetwork_GUI:
         stage: test
         tags: [Linux]
+        before_script:    
+                - apt-get update && apt-get install -y make gcc g++
+                - apt-get install build-essential --assume-yes
+                - apt-get install qtcreator -y
+                - apt-get -y install openjdk-8-jre
+                - apt-get install qt5-default --assume-yes
+                - apt-get install qt5-doc qtbase5-examples qtbase5-doc-html -y 
         script:
                 - cd neuronalNetwork_GUI/neuronal_network
                 - qmake neuronal_network.pro
