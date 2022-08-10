@@ -9,6 +9,9 @@ set(HEADER_FILES pch.h)
 set(SOURCE_FILES pch.cpp  main.cpp)
 
 add_executable(unit-tests ${PSOURCES} ${HEADER_FILES} ${GLSOURCES} ${SOURCE_FILES})
-
+target_compile_options(unit-tests PUBLIC -fopenmp -ffast-math -O2)
+target_link_options(unit-tests PUBLIC -fopenmp)
 target_include_directories(unit-tests PUBLIC ../lib/GraphLib)
 target_link_libraries(unit-tests gtest gtest_main)
+
+

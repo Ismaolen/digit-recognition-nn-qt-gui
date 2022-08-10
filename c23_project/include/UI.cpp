@@ -4,8 +4,6 @@
 #include <chrono>
 #include <thread>
 #include "UI.h"
-typedef Network Nw;
-typedef Reader Rd;
 void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &testLabels){
     /// Phase Eins Daten Lesen und in den Array FileMapV speichern.
     // Daten werden von diese Web_seite heruntergeladen: http://yann.lecun.com/exdb/mnist/
@@ -13,10 +11,24 @@ void UI::fileRead(Reader& images, Reader &labels, Reader & testImages, Reader &t
     /// Jedes Bild besteht aus 784 Pixel wobei die Breite und Höhe 28 Pixel beinhaltet. 28 * 28 = 784
     /// Das label Datei beinhaltet die richtigen Antworten und diese dient den Vergleich der Ergebnise des
     /// neuronalen netzes und die richtigen Ergebnissen
-    Reader file1("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/train_images_idx3_ubyte"),
-            file2("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/train_labels_idx1_ubyte"),
-            file3("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/t10k_images_idx3_ubyte"),
-            file4("/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/t10k_labels_idx1_ubyte");
+    string filePfad= "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/Minist_Data/";
+
+    string trainimagesFileString = filePfad + "train_images_idx3_ubyte";
+    char * trainImagesFile = const_cast<char *>(trainimagesFileString.c_str());
+
+    string trainLabelFileString = filePfad + "train_labels_idx1_ubyte";
+    char * trainLabelFile = const_cast<char *>(trainLabelFileString.c_str());
+
+    string testImagesFileString = filePfad + "t10k_images_idx3_ubyte";
+    char * testImagesFile = const_cast<char *>(testImagesFileString.c_str());
+
+    string testLabelsFileString = filePfad + "t10k_labels_idx1_ubyte";
+    char * testLabelsFile = const_cast<char *>(testLabelsFileString.c_str());
+
+    Reader file1(trainImagesFile),
+            file2(trainLabelFile),
+            file3(testImagesFile),
+            file4(testLabelsFile);
     images = file1;
     labels = file2;
     testImages = file3;
@@ -91,8 +103,8 @@ void UI::inputTriningData(int& miniBatchSize, int& numTests, float& learningRate
     std::cout << endl;
 }
 
-void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, Reader images, Reader labels, int timeOrtest, int whichfile) {
-    float myBatchCost(0.3f);
+void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& myNetwork, const Reader images, const Reader labels, int timeOrtest, int whichfile) {
+    float myBatchCost;
     float batchAccuracy;
 
     int imageIndex = 0;
@@ -138,7 +150,7 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
       }
     }
     string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
-    string filePfad = "/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+    string filePfad = "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
     switch(whichfile){
         case 1: filePfad += whichfilename[0]; break;
         case 2: filePfad += whichfilename[1]; break;
@@ -149,7 +161,7 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
     file.open(filePfad, std::ios_base::app | std::ios_base::in);
     if (file.is_open()) {
        // file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " " << learningRate << " "<< miniBatchSize;
-        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount();
+        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " ";
     }
     file.close();
 
@@ -157,7 +169,7 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
 }
 
 
-void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNetwork, int timeOrTest, int whichfile) {
+void UI::netzwerkResultCheck(const Reader testImages, const Reader testLabels, Network &myNetwork, int timeOrTest, int whichfile) {
     using namespace std::this_thread;
     using namespace std::chrono;
 
@@ -203,7 +215,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
 
     if(timeOrTest == 1) {
         string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
-        string filePfad = "/home/ismail/Schreibtisch/Semester 3/9_Microprozesstechnik/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+        string filePfad = "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
         switch (whichfile) {
             case 1:
                 filePfad += whichfilename[0];
@@ -221,7 +233,7 @@ void UI::netzwerkResultCheck(Reader testImages, Reader testLabels, Network &myNe
         fstream file;
         file.open(filePfad, std::ios_base::app | std::ios_base::in);
         if (file.is_open()) {
-            file << " sumOfResult= " << (sumResultProzent) <<"%" << endl;
+            file << (sumResultProzent) <<"%" << endl;
         }
         file.close();
     }

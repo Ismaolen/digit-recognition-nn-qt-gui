@@ -11,7 +11,7 @@ int main() {
     UI ziffererkennung;
     int runTimeordetect = ziffererkennung.onePositiveIntFromStdin(1, 2);
     cout << endl;
-    if(runTimeordetect = 1) {
+    if(runTimeordetect == 1) {
         Reader images, labels, testImages, testLabels;
         ziffererkennung.fileRead(images, labels, testImages, testLabels);
         for (int j = 1; j < 5; j++) {
@@ -27,33 +27,33 @@ int main() {
                     break;
                 default:
                     cout << "4- for parallel and simd\n";
-                    break;
             }
             int hiddenNum = 0;
             for (int i = 0; i < 6; i++) {
                 hiddenNum += 10;
-                Network *network = ziffererkennung.wichConstruktor(j, )
-                int miniBatchSize1 = 10, numTests1 = 60000;
+                Network *network = ziffererkennung.wichConstruktor(j, hiddenNum);
+                int miniBatchSize = 10, numTests = 60000;
                 float learningRate1 = 1.0F;
-                ziffererkennung.trining(numTests1, miniBatchSize1, learningRate1, *network1, images, labels, runTimeordetect, 1, j);
-                cout << endl << "Lernphase ist vorbei!" << endl << endl;
-                ziffererkennung.netzwerkResultCheck(testImages, testLabels, *network1);
+                ziffererkennung.trining(numTests, miniBatchSize, learningRate1, *network, images, labels, runTimeordetect, j);
+                cout << "-Lernphase " << i <<" is Finisched." << endl;
+                ziffererkennung.netzwerkResultCheck(testImages, testLabels, *network, runTimeordetect, j);
+                cout << "-Testphase " <<i << " is Finisched" << endl << endl;
             }
         }
     }
     if(runTimeordetect == 2){
         Reader images, labels, testImages, testLabels;
         ziffererkennung.fileRead(images, labels, testImages, testLabels);
-            cout << "1- for sisd\n2- for simd\n3- for parallel\n4- for parallel and simd\nInput\t:" << ":\t";
+            cout << "1- for sisd\n2- for simd\n3- for parallel\n4- for parallel and simd\n" << "Your input: ";
             int x = ziffererkennung.onePositiveIntFromStdin(1, 3);
             cout << endl;
                 Network *network1 = ziffererkennung.defNetworkDeminsion(x);
                 int miniBatchSize1, numTests1;
                 float learningRate1;
                 ziffererkennung.inputTriningData(miniBatchSize1, numTests1, learningRate1);
-                ziffererkennung.trining(numTests1, miniBatchSize1, learningRate1, *network1, images, labels, 2);
+                ziffererkennung.trining(numTests1, miniBatchSize1, learningRate1, *network1, images, labels, runTimeordetect);
                 std::cout << endl << "Lernphase ist vorbei!" << endl << endl;
-                ziffererkennung.netzwerkResultCheck(testImages, testLabels, *network1, 1, 0);
+                ziffererkennung.netzwerkResultCheck(testImages, testLabels, *network1, runTimeordetect);
     }
     return 0;
 }
