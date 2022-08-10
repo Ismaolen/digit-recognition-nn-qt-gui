@@ -1,7 +1,17 @@
-image: debian:stretch
+#image: debian:stretch
+FROM gitlab/gitlab-runner:latest
 stages: 
         - build
-        - test       
+        - test
+
+build_neuronalNetwork_Cmake:
+        stage: build
+        tags: [Linux]
+        script:
+        	- apt-get update && \ apt-get install -y --no-install-recommends make cmake g++
+        	- cmake --version
+
+                       
 build_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
