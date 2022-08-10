@@ -1,10 +1,10 @@
 image: debian:stretch
 stages: 
         - build
-        - test                               
+        - test
+                            
 build_neuronalNetwork_UI:
-        stage: build
-        tags: [Linux]
+        stage: build        
         before_script: 
                 - apt-get update && apt-get install -y make gcc g++ wget
                 - apt-get install build-essential libssl-dev --assume-yes
