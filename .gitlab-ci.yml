@@ -1,6 +1,6 @@
 #image: debian:stretch
 #image: debian:Ubuntu 22.04 LTS
-FORM ubuntu:latest
+image: debian:ubuntu:latest
 stages: 
         - build
         - test        
