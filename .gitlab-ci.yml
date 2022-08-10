@@ -1,5 +1,6 @@
 image: debian:stretch
-stages: build                      
+stages: 
+	- build                      
 build_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
