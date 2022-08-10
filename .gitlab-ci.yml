@@ -1,4 +1,4 @@
-#image: debian:stretch:latest
+image: debian:stretch:latest
 stages: 
         - build
         - test        
