@@ -6,8 +6,9 @@ build_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
         before_script:    
-                - apt-get update && apt-get install -y make gcc g++
+                - apt-get update && apt-get install -y gcc g++
                 - apt-get install build-essential --assume-yes
+                - apt-get update -y && apt-get upgrade -y
                 - apt-get install make cmake -y
                 - cd c23_project/include
                 - sed '14d' UI.cpp
@@ -16,7 +17,6 @@ build_neuronalNetwork_UI:
                 - sed '152 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - sed '218d' UI.cpp
                 - sed '217 a string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
-                - cat UI.cpp
                 - cd .. && cd ..
         script:
                 - mkdir build
