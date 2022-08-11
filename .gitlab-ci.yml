@@ -2,18 +2,18 @@ image: debian:stretch
 stages: 
         - build
         - test                               
+
+
 build_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
         before_script:
+                - pwd && ls -l && cd /home && ls -l && cd ..
                 - apt-get update && apt-get install -y make gcc g++ wget
                 - apt-get install build-essential libssl-dev --assume-yes
-                #- wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
-                - wget https://github.com/Kitware/CMake/releases/download/v3.24.0/cmake-3.24.0.tar.gz
-                #- tar -zxvf cmake-3.20.2.tar.gz
-                - tar -zxvf cmake-3.24.0.tar.gz
-                #- cd cmake-3.20.2
-                - cd cmake-3.24.0
+                - wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
+                - tar -zxvf cmake-3.20.2.tar.gz
+                - cd cmake-3.20.2
                 - ./bootstrap
                 - make
                 - make install 
@@ -24,10 +24,13 @@ build_neuronalNetwork_UI:
                 - cd build/
                 - cmake ../c23_project/
                 - make
+
+
 test_neuronalNetwork_UI:
         stage: test
         tags: [Linux]
         before_script:    
+                - pwd && ls -l && cd /home && ls -l && cd ..
                 - apt-get update && apt-get install -y make gcc g++ wget
                 - apt-get install build-essential libssl-dev --assume-yes
                 - wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
@@ -40,15 +43,17 @@ test_neuronalNetwork_UI:
                 - cd ..
                 - cd c23_project/include
                 - sed -i '14d' UI.cpp
-                - sed -i '13i string filePfad= "Minist_Data/";' UI.cpp
+                - sed -i '13i string filePfad= "/home/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
                 - sed -i '153d' UI.cpp
-                - sed -i '152i string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - sed -i '152i string filePfad = "/home/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - sed -i '218d' UI.cpp
-                - sed -i '217i string filePfad = "/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - sed -i '217i string filePfad = "/home/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
+                - cat UI.cpp
                 - cd ..
                 - sed -i '12d' main.cpp
                 - sed -i '11i int runTimeordetect = 1;' main.cpp
                 - cd ..
+                - cat main.cpp
         script:
                 - mkdir test
                 - cd test/
