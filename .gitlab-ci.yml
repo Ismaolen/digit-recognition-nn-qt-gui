@@ -30,7 +30,6 @@ test_neuronalNetwork_UI:
         stage: build
         tags: [Linux]
         before_script:    
-                - pwd && ls -l && cd /home && ls -l && cd ..
                 - apt-get update && apt-get install -y make gcc g++ wget
                 - apt-get install build-essential libssl-dev --assume-yes
                 - wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
@@ -42,7 +41,6 @@ test_neuronalNetwork_UI:
                 - cmake --version
                 - cd ..
                 - cd c23_project/include
-                
                 - sed -i '14d' UI.cpp
                 - sed -i '13i string filePfad= "/builds/s0580078/ziffererkennung_ismail_2022_ss/Minist_Data/";' UI.cpp
                 - sed -i '153d' UI.cpp
