@@ -17,16 +17,15 @@ stages:
           #      - ./bootstrap
            #     - make
             #    - make install 
-          #      - cmake --version
-         #       - cd ..
-      #  script:
-       #         - mkdir build
-        #        - cd build/
-         #       - cmake ../c23_project/
-          #      - make
+             #   - cmake --version
+              #  - cd ..
+#        script:
+ #               - mkdir build
+  #              - cd build/
+   #             - cmake ../c23_project/
+    #            - make
 
-
-test_neuronalNetwork_UI:
+test_neuronalNetwork_XOR:
         stage: build
         tags: [Linux]
         before_script:    
@@ -48,20 +47,21 @@ test_neuronalNetwork_UI:
                 - sed -i '218d' UI.cpp
                 - sed -i '217i string filePfad = "/builds/s0580078/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";' UI.cpp
                 - cat UI.cpp
-                - cd ..
-                - sed -i '12d' main.cpp
-                - sed -i '11i int runTimeordetect = 1;' main.cpp
-                - cat main.cpp
-                - cd ..
+                #- cd ..
+                #- sed -i '12d' main.cpp
+                #- sed -i '11i int runTimeordetect = 2;' main.cpp
+                #- cat main.cpp
+                - cd ../../
         script:
                 - mkdir test
                 - cd test/
                 - cmake ../c23_project/
                 - make
-                - ./project
-                - cd ..
-                - cd graph_Laufzeit/
-                - cat parallel_time.txt simd_parallel_time.txt simd_time.txt sisd_time.txt
+                - cd unit-tests/
+                - ./unit-tests
+                #- cd ..
+                #- cd graph_Laufzeit/
+                #- cat parallel_time.txt simd_parallel_time.txt simd_time.txt sisd_time.txt
 build_neuronalNetwork_GUI:
         stage: build
         tags: [Linux]
