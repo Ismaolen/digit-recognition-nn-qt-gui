@@ -146,25 +146,36 @@ void UI::trining(int numTests, int miniBatchSize, float learningRate, Network& m
         myNetwork.applyLearned();
       if(timeOrtest == 2){ // alone if we test to save time
           std::cout << "Batch : " << b + 1 << " / " << numTests << " Accuracy : " << batchAccuracy * 100 <<  "% Cost : " << myBatchCost << endl;
-          std::cout << endl << "Done Training!" << endl << endl;
       }
     }
-    string whichfilename[4] = {"sisd_time.txt","simd_time.txt" ,"parallel_time.txt", "simd_parallel_time.txt"};
-    string filePfad = "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
-    switch(whichfile){
-        case 1: filePfad += whichfilename[0]; break;
-        case 2: filePfad += whichfilename[1]; break;
-        case 3: filePfad += whichfilename[2]; break;
-        default: filePfad += whichfilename[3]; break;
+    if(timeOrtest == 2){
+        std::cout << endl << "Done Training!" << endl << endl;
     }
-    fstream  file;
-    file.open(filePfad, std::ios_base::app | std::ios_base::in);
-    if (file.is_open()) {
-       // file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " " << learningRate << " "<< miniBatchSize;
-        file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " ";
+    if(timeOrtest == 1) {
+        string whichfilename[4] = {"sisd_time.txt", "simd_time.txt", "parallel_time.txt", "simd_parallel_time.txt"};
+        string filePfad = "/home/ismail/Desktop/ziffererkennung_ismail_2022_ss/graph_Laufzeit/";
+        switch (whichfile) {
+            case 1:
+                filePfad += whichfilename[0];
+                break;
+            case 2:
+                filePfad += whichfilename[1];
+                break;
+            case 3:
+                filePfad += whichfilename[2];
+                break;
+            default:
+                filePfad += whichfilename[3];
+                break;
+        }
+        fstream file;
+        file.open(filePfad, std::ios_base::app | std::ios_base::in);
+        if (file.is_open()) {
+            // file << thinkTime << " " << learnTime << " "<< myNetwork.getHiddenCount() << " " << learningRate << " "<< miniBatchSize;
+            file << thinkTime << " " << learnTime << " " << myNetwork.getHiddenCount() << " ";
+        }
+        file.close();
     }
-    file.close();
-
 
 }
 
@@ -173,7 +184,7 @@ void UI::netzwerkResultCheck(const Reader testImages, const Reader testLabels, N
     using namespace std::this_thread;
     using namespace std::chrono;
 
-    if(timeOrTest == 2) {
+    if(timeOrTest == 2 || timeOrTest == 3) {
         sleep_until(system_clock::now() + seconds(2));
     }
 
@@ -186,7 +197,7 @@ void UI::netzwerkResultCheck(const Reader testImages, const Reader testLabels, N
         int addNewLine = 0;
         for (int i = 0; i < 784; i++) {
             myNetwork.setInputValue(testImages.getPixel(m * 784 + i), i);
-            if (timeOrTest == 2) {
+            if (timeOrTest == 2 || timeOrTest == 3) {
                 addNewLine++;
                 if (testImages.getPixel(m * 784 + i) == 0) {
                     cout << ". ";
@@ -205,10 +216,12 @@ void UI::netzwerkResultCheck(const Reader testImages, const Reader testLabels, N
         if(timeOrTest == 1) {
             sumResultProzent = (100 * ((float) (correct) / (float) (m + 1)));
         }
-        if(timeOrTest == 2) {
+        if(timeOrTest == 2 || timeOrTest == 3) {
             std::cout << endl << "Machines Answer : " << myNetwork.getAntwort() << endl;
             std::cout << endl << "Accumulated Accuracy : " << 100 * ((float) (correct) / (float) (m + 1)) << "% " << endl;
-            sleep_until(system_clock::now() + seconds(1));
+            if(timeOrTest == 2) {
+                sleep_until(system_clock::now() + (seconds(1) / 10));
+            }
         }
     }
 
