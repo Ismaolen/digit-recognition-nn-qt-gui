@@ -51,8 +51,8 @@ test_neuronalNetwork_UI:
                 - cd ..
                 - sed -i '12d' main.cpp
                 - sed -i '11i int runTimeordetect = 1;' main.cpp
-                - cd ..
                 - cat main.cpp
+                - cd ..
         script:
                 - mkdir test
                 - cd test/
