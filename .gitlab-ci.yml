@@ -15,8 +15,9 @@ build_neuronalNetwork_UI:
                 - make
                 - make install 
                 - cmake --version
-                - cd ..
+                - cd ../
         script:
+                - ls -l
                 - mkdir build
                 - cd build/
                 - cmake ../c23_project/
