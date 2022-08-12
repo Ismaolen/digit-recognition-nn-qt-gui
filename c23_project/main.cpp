@@ -61,7 +61,7 @@ int main() {
         Reader images, labels, testImages, testLabels;
         ziffererkennung.fileRead(images, labels, testImages, testLabels);
         Network *network1 = new parallel(4, 784, 60, 10);
-        int miniBatchSize = 10, numTests = 60000;
+        int miniBatchSize = 10, numTests = 1000;
         float learningRate1 = 2.0F;
         ziffererkennung.trining(numTests, miniBatchSize, learningRate1, *network1, images, labels, 2);
         ziffererkennung.netzwerkResultCheck(testImages, testLabels, *network1, 3);
