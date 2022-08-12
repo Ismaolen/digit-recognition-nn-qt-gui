@@ -189,10 +189,10 @@ void UI::netzwerkResultCheck(const Reader testImages, const Reader testLabels, N
     }
 
     float  sumResultProzent = 0.0f;
-
+    int numTest = 0;
     int correct(0);
-
-    for (int m = 0; m < 10000; m++)
+    if(timeOrTest == 3) numTest = 1000; else numTest = 10000;
+    for (int m = 0; m < numTest; m++)
     {
         int addNewLine = 0;
         for (int i = 0; i < 784; i++) {
